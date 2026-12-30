@@ -485,6 +485,29 @@ function approveApplication(index){
 
  a.status="Approved";
 
+ const exists=demoProviders.some(p=>p.name===a.name);
+
+ if(!exists){
+  demoProviders.push({
+   name:a.name,
+   skill:a.skill,
+   area:a.location,
+   price:0,
+   rating:"New",
+   demo:false
+  });
+ }
+
+ render();
+ renderAdmin();
+}
+
+ const a=applications[index];
+
+ if(!a||a.status!=="Pending")return;
+
+ a.status="Approved";
+
  demoProviders.push({
   name:a.name,
   skill:a.skill,
