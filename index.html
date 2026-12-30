@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087c72">
+<title>TaskBridge | Northstar Technologies</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7f7;color:#172b37}
+header{background:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:800;color:#087c72}
+.logo small{display:block;font-size:10px;color:#71818b}
+button{cursor:pointer;font-weight:700}
+.primary{background:#087c72;color:white;border:0;border-radius:9px;padding:13px 17px}
+.hero{background:linear-gradient(130deg,#102b43,#087c72);color:white;padding:40px 6%;text-align:center}
+.hero h1{font-size:30px;margin:0 0 10px}
+.hero p{line-height:1.6}
+.search{display:flex;gap:8px;max-width:520px;margin:20px auto}
+input,select,textarea{width:100%;padding:13px;border:1px solid #dce5e5;border-radius:9px;font:inherit;background:white}
+.search button{background:white;color:#087c72;border:0;border-radius:9px;padding:12px}
+.container{max-width:1050px;margin:auto;padding:25px 5%}
+.title{font-size:21px;margin:10px 0 16px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.category{background:white;border:1px solid #e4ebeb;border-radius:12px;padding:15px 8px;text-align:center}
+.category span{display:block;font-size:27px;margin-bottom:8px}
+.providers{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.provider,.panel{background:white;border:1px solid #e5eded;border-radius:12px;padding:16px}
+.provider h3{margin:0 0 6px}
+.muted{color:#71818b;font-size:13px;line-height:1.5}
+.price{font-weight:800;margin:12px 0}
+.form{display:grid;gap:12px;max-width:550px}
+.form label{font-size:13px;font-weight:700}
+.form input,.form select,.form textarea{margin-top:6px}
+.hidden{display:none!important}
+.notice{background:#e5f4f0;padding:14px;border-radius:9px;color:#075c50;margin:12px 0}
+.toolbar{display:flex;justify-content:space-between;align-items:center;margin:28px 0 14px}
+footer{text-align:center;padding:25px;color:#71818b;font-size:12px;background:white;margin-top:30px}
+.back{border:0;background:transparent;color:#087c72;padding:12px 0}
+@media(max-width:560px){.categories{grid-template-columns:repeat(2,1fr)}.providers{grid-template-columns:1fr}.hero h1{font-size:25px}.search{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">TaskBridge<small>BY NORTHSTAR TECHNOLOGIES</small></div>
+ <button class="primary" onclick="showPage('providerPage')">Join as provider</button>
+</header>
+
+<section class="hero">
+ <h1>Your services. One bridge.</h1>
+ <p>Find trusted professionals for your everyday needs.</p>
+ <div class="search">
+  <input id="search" placeholder="Search plumbing, cleaning, design...">
+  <button onclick="searchServices()">Search</button>
+ </div>
+ <p style="font-size:12px">Starting in Kaduna, Nigeria</p>
+</section>
+
+<main class="container">
+
+<section id="homePage">
+ <h2 class="title">Explore services</h2>
+ <div class="categories">
+  <button class="category" onclick="filter('Plumbing')"><span>🔧</span><b>Plumbing</b></button>
+  <button class="category" onclick="filter('Electrical')"><span>💡</span><b>Electrical</b></button>
+  <button class="category" onclick="filter('Cleaning')"><span>🧹</span><b>Cleaning</b></button>
+  <button class="category" onclick="filter('Technology')"><span>💻</span><b>Technology</b></button>
+  <button class="category" onclick="filter('Carpentry')"><span>🪚</span><b>Carpentry</b></button>
+  <button class="category" onclick="filter('Painting')"><span>🎨</span><b>Painting</b></button>
+  <button class="category" onclick="filter('Moving')"><span>🚚</span><b>Moving</b></button>
+  <button class="category" onclick="filter('Photography')"><span>📸</span><b>Photography</b></button>
+ </div>
+
+ <div class="toolbar">
+  <h2 class="title" id="listTitle">Available professionals</h2>
+  <button onclick="filter('All')" style="border:0;background:none;color:#087c72">Clear filter</button>
+ </div>
+ <div id="providers" class="providers"></div>
+</section>
+
+<section id="bookingPage" class="hidden">
+ <button class="back" onclick="showPage('homePage')">← Back</button>
+ <div class="panel">
+  <h2>Request a service</h2>
+  <p id="selectedProvider" class="muted"></p>
+  <form class="form" id="bookingForm">
+   <label>Your name<input id="customerName" required></label>
+   <label>Phone number<input id="customerPhone" type="tel" required></label>
+   <label>Service address<input id="address" required placeholder="Area, street, Kaduna"></label>
+   <label>Preferred date<input id="date" type="date" required></label>
+   <label>Describe the work<textarea id="details" rows="4" required></textarea></label>
+   <button class="primary" type="submit">Submit booking request</button>
+  </form>
+ </div>
+</section>
+
+<section id="providerPage" class="hidden">
+ <button class="back" onclick="showPage('homePage')">← Back</button>
+ <div class="panel">
+  <h2>Become a service provider</h2>
+  <p class="muted">Connect with customers looking for your skills.</p>
+  <form class="form" id="providerForm">
+   <label>Full name<input id="providerName" required></label>
+   <label>Phone number<input id="providerPhone" type="tel" required></label>
+   <label>Service category
+    <select id="providerSkill">
+     <option>Plumbing</option><option>Electrical</option>
+     <option>Cleaning</option><option>Technology</option>
+     <option>Carpentry</option><option>Painting</option>
+     <option>Moving</option><option>Photography</option>
+    </select>
+   </label>
+   <label>Experience<textarea id="experience" rows="3" required></textarea></label>
+   <button class="primary" type="submit">Register interest</button>
+  </form>
+ </div>
+</section>
+
+<section id="resultPage" class="hidden">
+ <div class="panel">
+  <h2 id="resultTitle">Request received!</h2>
+  <div id="resultText" class="notice"></div>
+  <button class="primary" onclick="showPage('homePage')">Explore more services</button>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ TASKBRIDGE © 2027<br>
+ A Northstar Technologies company.<br>
+ Connecting people. Creating opportunities.
+</footer>
+
+<script>
+const demoProviders=[
+ {name:"Musa Ibrahim",skill:"Plumbing",area:"Kaduna North",price:8000,rating:4.8},
+ {name:"Amina Yusuf",skill:"Cleaning",area:"Ungwan Rimi",price:6000,rating:4.9},
+ {name:"John Peter",skill:"Electrical",area:"Barnawa",price:10000,rating:4.7},
+ {name:"Sarah James",skill:"Technology",area:"Kaduna South",price:15000,rating:4.9},
+ {name:"Bala Sani",skill:"Carpentry",area:"Malali",price:12000,rating:4.6},
+ {name:"Grace Daniel",skill:"Painting",area:"Kawo",price:18000,rating:4.8},
+ {name:"Ibrahim Adamu",skill:"Moving",area:"Kaduna",price:12000,rating:4.7},
+ {name:"Mary James",skill:"Photography",area:"Kaduna",price:20000,rating:4.9}
+];
+
+let currentProvider=null;
+let activeFilter="All";
+let searchText="";
+
+function money(value){
+ return "₦"+value.toLocaleString("en-NG");
+}
+
+function showPage(page){
+ ["homePage","bookingPage","providerPage","resultPage"].forEach(id=>{
+  document.getElementById(id).classList.toggle("hidden",id!==page);
+ });
+ window.scrollTo(0,0);
+}
+
+function render(){
+ const matches=demoProviders.filter(p=>{
+  const category=activeFilter==="All"||p.skill===activeFilter;
+  const text=(p.name+" "+p.skill+" "+p.area).toLowerCase();
+  return category&&text.includes(searchText.toLowerCase());
+ });
+
+ document.getElementById("listTitle").textContent=
+  activeFilter==="All"?"Available professionals":activeFilter+" professionals";
+
+ const list=document.getElementById("providers");
+
+ if(!matches.length){
+  list.innerHTML='<div class="panel">No matching professionals found. Try another search.</div>';
+  return;
+ }
+
+ list.innerHTML=matches.map((p)=>`
+  <article class="provider">
+   <h3>${p.name}</h3>
+   <div class="muted">${p.skill} · ${p.area}</div>
+   <div class="muted">★ ${p.rating} · Demo profile</div>
+   <div class="price">${money(p.price)} <span class="muted">starting from</span></div>
+   <button class="primary" style="width:100%" onclick="openBooking('${p.name}')">View & book</button>
+  </article>
+ `).join("");
+}
+
+function filter(category){
+ activeFilter=category;
+ render();
+}
+
+function searchServices(){
+ searchText=document.getElementById("search").value.trim();
+ activeFilter="All";
+ render();
+}
+
+function openBooking(name){
+ currentProvider=demoProviders.find(p=>p.name===name);
+ document.getElementById("selectedProvider").textContent=
+  currentProvider.name+" · "+currentProvider.skill+" · Starting from "+money(currentProvider.price);
+ showPage("bookingPage");
+}
+
+document.getElementById("bookingForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ const name=document.getElementById("customerName").value.trim();
+ const phone=document.getElementById("customerPhone").value.trim();
+ const address=document.getElementById("address").value.trim();
+
+ document.getElementById("resultTitle").textContent="Demo booking created!";
+ document.getElementById("resultText").textContent=
+  "Thank you, "+name+". Your request for "+currentProvider.skill+
+  " with "+currentProvider.name+" has been demonstrated. This prototype does not send real bookings.";
+ showPage("resultPage");
+ this.reset();
+});
+
+document.getElementById("providerForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ const name=document.getElementById("providerName").value.trim();
+ const skill=document.getElementById("providerSkill").value;
+
+ document.getElementById("resultTitle").textContent="Registration interest received!";
+ document.getElementById("resultText").textContent=
+  "Thank you, "+name+". Your interest in joining as a "+skill+
+  " provider has been demonstrated. No application has been transmitted.";
+ showPage("resultPage");
+ this.reset();
+});
+
+render();
+</script>
+</body>
+</html>
