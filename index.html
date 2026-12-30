@@ -10,51 +10,40 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f4f7f7;color:#172b37}
-header{background:#087c72;color:white;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.logo{font-size:23px;font-weight:bold}
-.logo span{color:#b9f2df}
-nav{display:flex;gap:8px;flex-wrap:wrap}
-button{border:0;border-radius:8px;padding:11px 15px;font-weight:bold;cursor:pointer}
-nav button{background:#ffffff20;color:white}
-nav button:hover{background:#ffffff40}
-.container{max-width:1050px;margin:25px auto;padding:0 16px}
-.hero{background:linear-gradient(130deg,#075e58,#0b9c8b);color:white;padding:40px 25px;border-radius:16px}
-.hero h1{font-size:34px;margin:0 0 12px}
-.hero p{line-height:1.6;max-width:600px}
+header{background:#087c72;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:24px;font-weight:bold}
+.logo span{color:#b9f2dc}
+nav{display:flex;gap:10px;flex-wrap:wrap}
+button{border:0;border-radius:8px;padding:12px 17px;cursor:pointer;font-weight:bold;font-size:14px}
+nav button{background:transparent;color:white}
 .primary{background:#087c72;color:white}
-.secondary{background:#e1f3ef;color:#087c72}
-.danger{background:#ffe6e6;color:#a32222}
-.white{background:white;color:#087c72}
-.section{margin-top:28px}
-.section h2{margin-bottom:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.card{background:white;padding:18px;border-radius:12px;box-shadow:0 3px 14px #102c3210}
-.card h3{margin-top:0}
-.category{font-size:14px;color:#087c72;font-weight:bold}
-input,select,textarea{width:100%;padding:12px;border:1px solid #d5dfdf;border-radius:8px;margin:7px 0 14px;font:inherit;background:white}
-textarea{min-height:90px;resize:vertical}
-label{font-weight:bold;font-size:14px}
-form{background:white;padding:20px;border-radius:12px;max-width:650px}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.muted{color:#718087;font-size:13px;line-height:1.5}
-.tag{display:inline-block;background:#e1f3ef;color:#087c72;padding:5px 9px;border-radius:20px;font-size:12px;font-weight:bold}
-.status{font-weight:bold;font-size:13px}
-.status.Pending{color:#b36b00}
-.status.Approved{color:#087c72}
-.status.Rejected{color:#b42323}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
-.stat{background:white;padding:17px;border-radius:10px}
-.stat strong{display:block;font-size:25px;margin-top:8px}
-hr{border:0;border-top:1px solid #e8eeee;margin:18px 0}
-footer{text-align:center;padding:30px;color:#718087;font-size:13px}
+.secondary{background:white;color:#087c72;border:1px solid #087c72}
+.hero{padding:65px 7%;background:linear-gradient(120deg,#e0f4ef,#f4f7f7);text-align:center}
+.hero h1{font-size:38px;margin:0 0 15px}
+.hero p{font-size:17px;color:#53636c;line-height:1.7}
+.hero button{margin:8px}
+.container{max-width:1100px;margin:35px auto;padding:0 18px}
+h2{margin-bottom:10px}
+.muted{color:#718087;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:white;border-radius:13px;padding:22px;box-shadow:0 3px 15px #102b3710}
+.card h3{margin-top:5px}
+.category-icon{font-size:30px}
+.section{margin-bottom:35px}
+.form-box{max-width:520px;margin:35px auto;background:white;padding:25px;border-radius:14px;box-shadow:0 4px 20px #102b3715}
+input,select,textarea{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #d5dfdf;border-radius:8px;font-size:15px;background:white}
+label{font-size:14px;font-weight:bold}
+.full{width:100%}
 .hidden{display:none!important}
-.notice{background:#fff7df;color:#765000;padding:12px;border-radius:8px;font-size:13px;line-height:1.5;margin:15px 0}
-.empty{background:white;padding:25px;border-radius:10px;color:#718087;text-align:center}
+.notice{padding:13px;background:#e5f5ef;color:#087c72;border-radius:8px;margin:12px 0}
+footer{text-align:center;padding:30px;background:#102b37;color:#d8e5e5;margin-top:50px}
+.listing{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.small{font-size:13px;color:#718087}
+hr{border:0;border-top:1px solid #edf0f0;margin:20px 0}
 @media(max-width:600px){
- .hero h1{font-size:27px}
- .form-row{grid-template-columns:1fr}
- header{align-items:flex-start}
- nav{width:100%}
+.hero h1{font-size:29px}
+header{padding:15px}
+.logo{font-size:21px}
 }
 </style>
 </head>
@@ -62,409 +51,406 @@ footer{text-align:center;padding:30px;color:#718087;font-size:13px}
 <body>
 
 <header>
- <div class="logo">Task<span>Bridge</span></div>
- <nav>
-  <button onclick="showPage('home')">Home</button>
-  <button onclick="showPage('services')">Services</button>
-  <button onclick="showPage('register')">Join as Professional</button>
-  <button onclick="showPage('admin')">Admin</button>
- </nav>
+<div class="logo">Task<span>Bridge</span></div>
+<nav>
+<button onclick="showPage('home')">Home</button>
+<button onclick="showPage('services')">Services</button>
+<button onclick="showPage('login')">Login</button>
+<button onclick="showPage('register')">Register</button>
+</nav>
 </header>
 
-<main class="container">
+<main>
 
-<section id="homePage">
- <div class="hero">
-  <h1>Find the right professional. Get the job done.</h1>
-  <p>TaskBridge connects individuals and businesses with skilled professionals and service providers.</p>
-  <button class="white" onclick="showPage('services')">Find a Professional</button>
-  <button class="primary" onclick="showPage('register')">Become a Professional</button>
- </div>
+<!-- HOME -->
+<section id="home">
+<div class="hero">
+<h1>Find trusted professionals.<br>Get things done.</h1>
+<p>TaskBridge connects customers with skilled professionals and service providers across Kaduna and beyond.</p>
+<button class="primary" onclick="showPage('register')">Get Started</button>
+<button class="secondary" onclick="showPage('services')">Explore Services</button>
+</div>
 
- <div class="section">
-  <h2>Explore service categories</h2>
-  <div class="grid" id="homeCategories"></div>
- </div>
+<div class="container">
+<div class="section">
+<h2>How TaskBridge Works</h2>
+<div class="grid">
+<div class="card">
+<div class="category-icon">👤</div>
+<h3>For Customers</h3>
+<p class="muted">Find professionals, explore services and request the help you need.</p>
+<button class="primary" onclick="chooseRole('customer')">Join as Customer</button>
+</div>
+<div class="card">
+<div class="category-icon">🛠️</div>
+<h3>For Professionals</h3>
+<p class="muted">Showcase your skills, receive service requests and grow your business.</p>
+<button class="primary" onclick="chooseRole('professional')">Join as Professional</button>
+</div>
+</div>
+</div>
 
- <div class="section">
-  <h2>Featured professionals</h2>
-  <div class="grid" id="featuredProviders"></div>
- </div>
+<div class="section">
+<h2>Popular Service Categories</h2>
+<div class="grid" id="homeCategories"></div>
+</div>
+</div>
 </section>
 
-<section id="servicesPage" class="hidden">
- <h2>Find a Professional</h2>
- <p class="muted">Search for a service or browse approved professionals.</p>
- <input id="searchBox" placeholder="Search services, skills or locations..." oninput="renderProviders()">
- <div class="grid" id="providerList"></div>
+<!-- SERVICES -->
+<section id="services" class="hidden">
+<div class="container">
+<h2>Explore Services</h2>
+<p class="muted">Discover different services available on TaskBridge.</p>
+<div class="grid" id="allCategories"></div>
+</div>
 </section>
 
-<section id="registerPage" class="hidden">
- <h2>Professional Registration</h2>
- <p class="muted">Create your professional profile and submit your application for review.</p>
+<!-- REGISTER -->
+<section id="register" class="hidden">
+<div class="form-box">
+<h2>Create Your Account</h2>
+<p class="muted">Join the TaskBridge community.</p>
 
- <form id="providerForm">
-  <label>Full name *</label>
-  <input name="name" required placeholder="Your full name">
+<form id="registerForm">
+<label>Account Type</label>
+<select id="role" required>
+<option value="">Select account type</option>
+<option value="customer">Customer</option>
+<option value="professional">Professional</option>
+</select>
 
-  <div class="form-row">
-   <div>
-    <label>Phone number *</label>
-    <input name="phone" required type="tel" placeholder="08012345678">
-   </div>
-   <div>
-    <label>Email address</label>
-    <input name="email" type="email" placeholder="you@example.com">
-   </div>
-  </div>
+<label>Full Name</label>
+<input id="name" placeholder="Enter your full name" required>
 
-  <label>Professional category *</label>
-  <select name="skill" required>
-   <option value="">Choose your profession</option>
-  </select>
+<label>Phone Number</label>
+<input id="phone" type="tel" placeholder="08012345678" required>
 
-  <label>Specific skill or service *</label>
-  <input name="specialty" required placeholder="e.g. Residential electrical installation">
+<label>Email Address</label>
+<input id="email" type="email" placeholder="you@example.com" required>
 
-  <div class="form-row">
-   <div>
-    <label>City / Location *</label>
-    <input name="location" required placeholder="e.g. Kaduna">
-   </div>
-   <div>
-    <label>Years of experience</label>
-    <input name="experience" type="number" min="0" placeholder="e.g. 3">
-   </div>
-  </div>
+<label>Password</label>
+<input id="password" type="password" minlength="6" placeholder="At least 6 characters" required>
 
-  <label>Starting price (₦)</label>
-  <input name="price" type="number" min="0" placeholder="Your starting price">
+<div id="professionalFields" class="hidden">
+<hr>
+<h3>Professional Information</h3>
 
-  <label>Professional description *</label>
-  <textarea name="bio" required placeholder="Tell customers about your experience and services"></textarea>
+<label>Service Category</label>
+<select id="category">
+<option value="">Choose your service</option>
+</select>
 
-  <label>Upload qualification / certificate</label>
-  <input name="certificate" type="file" accept=".pdf,.jpg,.jpeg,.png">
-  <p class="muted">Certificate uploads are represented by their filenames in this demo. Actual secure document storage will be added later.</p>
+<label>Years of Experience</label>
+<select id="experience">
+<option value="Beginner">Beginner</option>
+<option value="1-2 years">1–2 years</option>
+<option value="3-5 years">3–5 years</option>
+<option value="5+ years">5+ years</option>
+</select>
 
-  <label>Upload profile photo</label>
-  <input name="photo" type="file" accept="image/*">
+<label>About Your Services</label>
+<textarea id="description" rows="3" placeholder="Describe your skills and services"></textarea>
 
-  <label style="display:flex;gap:8px;align-items:flex-start;font-weight:normal">
-   <input type="checkbox" required style="width:auto;margin:2px 0">
-   I confirm that the information I provided is accurate.
-  </label>
+<label>Location</label>
+<input id="location" placeholder="Your town or area">
+</div>
 
-  <button class="primary" type="submit">Submit Application</button>
- </form>
+<button class="primary full" type="submit">Create Account</button>
+</form>
+
+<p class="muted">Already registered? <a href="#" onclick="showPage('login')">Login</a></p>
+<div id="registerMessage"></div>
+</div>
 </section>
 
-<section id="bookingPage" class="hidden">
- <h2>Book a Professional</h2>
- <div id="bookingProfessional"></div>
- <form id="bookingForm">
-  <input type="hidden" name="providerId">
-  <label>Your full name *</label>
-  <input name="customer" required placeholder="Your name">
-  <label>Phone number *</label>
-  <input name="phone" required type="tel" placeholder="Your phone number">
-  <label>Service address *</label>
-  <input name="address" required placeholder="Where is the job located?">
-  <label>Describe the job *</label>
-  <textarea name="details" required placeholder="Explain what you need done"></textarea>
-  <label>Preferred date</label>
-  <input name="date" type="date">
-  <button class="primary" type="submit">Submit Booking Request</button>
-  <button type="button" class="secondary" onclick="showPage('services')">Cancel</button>
- </form>
+<!-- LOGIN -->
+<section id="login" class="hidden">
+<div class="form-box">
+<h2>Welcome Back</h2>
+<p class="muted">Login to your TaskBridge account.</p>
+<form id="loginForm">
+<label>Email Address</label>
+<input id="loginEmail" type="email" required placeholder="Enter your email">
+
+<label>Password</label>
+<input id="loginPassword" type="password" required placeholder="Enter your password">
+
+<button class="primary full">Login</button>
+</form>
+<div id="loginMessage"></div>
+</div>
 </section>
 
-<section id="adminPage" class="hidden">
- <h2>TaskBridge Admin Dashboard</h2>
- <div class="notice">Demo admin area: this page has no login protection yet. Do not use it to manage real customer information or payments.</div>
+<!-- DASHBOARD -->
+<section id="dashboard" class="hidden">
+<div class="container">
+<div class="listing">
+<div>
+<h2 id="welcome"></h2>
+<p class="muted" id="accountType"></p>
+</div>
+<button class="secondary" onclick="logout()">Logout</button>
+</div>
 
- <div class="stats">
-  <div class="stat">Applications<strong id="totalApps">0</strong></div>
-  <div class="stat">Pending<strong id="pendingApps">0</strong></div>
-  <div class="stat">Approved<strong id="approvedApps">0</strong></div>
-  <div class="stat">Bookings<strong id="totalBookings">0</strong></div>
- </div>
+<div id="customerDashboard" class="hidden">
+<div class="notice">Welcome! Find a service professional for your next task.</div>
+<h3>Browse Services</h3>
+<div class="grid" id="customerCategories"></div>
+<h3>My Service Requests</h3>
+<div id="customerRequests"></div>
+</div>
 
- <div class="section">
-  <h2>Professional Applications</h2>
-  <div id="applicationList"></div>
- </div>
-
- <div class="section">
-  <h2>Customer Bookings</h2>
-  <div id="bookingList"></div>
- </div>
+<div id="professionalDashboard" class="hidden">
+<div class="notice">Welcome! Your professional profile is ready.</div>
+<div class="card">
+<h3>Your Professional Profile</h3>
+<p id="professionalInfo" class="muted"></p>
+</div>
+<h3>Incoming Service Requests</h3>
+<div id="professionalRequests"></div>
+</div>
+</div>
 </section>
 
 </main>
 
 <footer>
- TaskBridge by Northstar Technologies<br>
- Connecting people with trusted professionals.
+<strong>TaskBridge</strong>
+<p>Connecting people. Empowering professionals.</p>
+<p>Powered by Northstar Technologies</p>
+<p class="small">© 2026 TaskBridge. All rights reserved.</p>
 </footer>
 
 <script>
 const categories = [
- "Home Repairs","Electrical Services","Plumbing","Cleaning",
- "Construction","Carpentry","Painting","Beauty & Personal Care",
- "Transport & Logistics","Technology & IT","Graphic Design",
- "Web Development","Education & Tutoring","Business Services",
- "Photography","Event Services","Fashion & Tailoring",
- "Agriculture","Automotive","Healthcare Support","Legal Services",
- "Accounting & Finance","Marketing","Security Services",
- "Engineering","Other Professional Services"
+["🔧","Plumbing"],
+["⚡","Electrical Services"],
+["🧹","Cleaning"],
+["🎨","Painting"],
+["🪚","Carpentry"],
+["❄️","Air Conditioning & Refrigeration"],
+["💻","Computer & IT Services"],
+["📱","Phone Repairs"],
+["🚗","Automobile Repairs"],
+["🚚","Moving & Logistics"],
+["🏗️","Building & Construction"],
+["🌿","Gardening & Landscaping"],
+["💇","Hair & Beauty"],
+["📸","Photography & Videography"],
+["🍲","Catering & Cooking"],
+["👕","Laundry & Dry Cleaning"],
+["📚","Tutoring & Education"],
+["🐕","Pet Services"],
+["🔒","Security Services"],
+["🛋️","Interior Decoration"],
+["🧵","Fashion & Tailoring"],
+["📦","Delivery Services"],
+["🖥️","Graphic Design"],
+["📋","Business & Professional Services"]
 ];
 
-const starterProviders = [
- {id:"demo1",name:"Aminu Musa",skill:"Electrical Services",specialty:"Electrical installation",location:"Kaduna",experience:"5",price:15000,bio:"Experienced electrician for residential and commercial work.",status:"Approved",demo:true},
- {id:"demo2",name:"Grace James",skill:"Graphic Design",specialty:"Brand identity and design",location:"Kaduna",experience:"4",price:10000,bio:"Creative graphic designer helping businesses build their brands.",status:"Approved",demo:true},
- {id:"demo3",name:"Ibrahim Bello",skill:"Plumbing",specialty:"Repairs and installations",location:"Kaduna",experience:"6",price:12000,bio:"Professional plumbing services for homes and businesses.",status:"Approved",demo:true}
-];
-
-function loadData(key,fallback){
- try{
-  const value=JSON.parse(localStorage.getItem(key));
-  return Array.isArray(value)?value:fallback;
- }catch(e){return fallback}
-}
-
-let applications=loadData("tb_applications",[]);
-let providers=loadData("tb_providers",starterProviders);
-let bookings=loadData("tb_bookings",[]);
-
-function saveData(){
- localStorage.setItem("tb_applications",JSON.stringify(applications));
- localStorage.setItem("tb_providers",JSON.stringify(providers));
- localStorage.setItem("tb_bookings",JSON.stringify(bookings));
-}
-
-function safe(value){
- return String(value??"").replace(/[&<>"']/g,char=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[char]));
-}
-
-function money(value){
- return "₦"+Number(value||0).toLocaleString("en-NG");
-}
+let currentUser = null;
 
 function showPage(page){
- document.querySelectorAll("main section").forEach(section=>section.classList.add("hidden"));
- const target=document.getElementById(page+"Page");
- if(target)target.classList.remove("hidden");
- if(page==="home")renderHome();
- if(page==="services")renderProviders();
- if(page==="admin")renderAdmin();
- window.scrollTo(0,0);
+document.querySelectorAll("main > section").forEach(s=>s.classList.add("hidden"));
+document.getElementById(page).classList.remove("hidden");
+window.scrollTo(0,0);
+if(page==="dashboard") loadDashboard();
 }
 
-function populateCategories(){
- document.querySelectorAll('select[name="skill"]').forEach(select=>{
-  categories.forEach(category=>{
-   const option=document.createElement("option");
-   option.value=category;
-   option.textContent=category;
-   select.appendChild(option);
-  });
- });
+function renderCategories(target){
+document.getElementById(target).innerHTML=categories.map(c=>`
+<div class="card">
+<div class="category-icon">${c[0]}</div>
+<h3>${c[1]}</h3>
+<p class="muted">Explore ${c[1].toLowerCase()} services.</p>
+<button class="secondary" onclick="requestService('${c[1]}')">Find Service</button>
+</div>`).join("");
 }
 
-function providerCard(provider){
- return `
- <div class="card">
-  <span class="tag">${safe(provider.skill)}</span>
-  <h3>${safe(provider.name)}</h3>
-  <p>${safe(provider.specialty||provider.skill)}</p>
-  <p class="muted">${safe(provider.location)} · ${safe(provider.experience||"Not specified")} years experience</p>
-  <p>${safe(provider.bio||"Professional service provider.")}</p>
-  <p><strong>Starting from ${money(provider.price)}</strong></p>
-  <p class="muted">✓ ${provider.demo?"Sample profile":"Approved professional"}</p>
-  <button class="primary" onclick="bookProvider('${safe(provider.id)}')">Book Professional</button>
- </div>`;
+function fillCategorySelect(){
+document.getElementById("category").innerHTML =
+'<option value="">Choose your service</option>'+
+categories.map(c=>`<option value="${c[1]}">${c[1]}</option>`).join("");
 }
 
-function renderHome(){
- document.getElementById("homeCategories").innerHTML=categories.slice(0,8).map(category=>`
-  <div class="card">
-   <h3>${safe(category)}</h3>
-   <button class="secondary" onclick="searchCategory('${safe(category)}')">Explore</button>
-  </div>`).join("");
-
- const approved=providers.filter(p=>p.status==="Approved");
- document.getElementById("featuredProviders").innerHTML=
-  approved.length?approved.slice(0,6).map(providerCard).join(""):'<div class="empty">No approved professionals yet.</div>';
+function chooseRole(role){
+showPage("register");
+document.getElementById("role").value=role;
+updateRole();
 }
 
-function searchCategory(category){
- showPage("services");
- document.getElementById("searchBox").value=category;
- renderProviders();
+function updateRole(){
+const role=document.getElementById("role").value;
+document.getElementById("professionalFields").classList.toggle("hidden",role!=="professional");
 }
 
-function renderProviders(){
- const query=(document.getElementById("searchBox")?.value||"").toLowerCase();
- const found=providers.filter(p=>{
-  if(p.status!=="Approved")return false;
-  const content=[p.name,p.skill,p.specialty,p.location,p.bio].join(" ").toLowerCase();
-  return content.includes(query);
- });
- document.getElementById("providerList").innerHTML=
-  found.length?found.map(providerCard).join(""):'<div class="empty">No matching approved professionals found.</div>';
+document.getElementById("role").addEventListener("change",updateRole);
+
+function getUsers(){
+return JSON.parse(localStorage.getItem("taskbridge_users")||"[]");
 }
 
-document.getElementById("providerForm").addEventListener("submit",function(event){
- event.preventDefault();
- const form=new FormData(this);
- const application={
-  id:"app_"+Date.now(),
-  name:form.get("name").trim(),
-  phone:form.get("phone").trim(),
-  email:form.get("email").trim(),
-  skill:form.get("skill"),
-  specialty:form.get("specialty").trim(),
-  location:form.get("location").trim(),
-  experience:form.get("experience"),
-  price:Number(form.get("price")||0),
-  bio:form.get("bio").trim(),
-  certificate:form.get("certificate")?.name||"",
-  photo:form.get("photo")?.name||"",
-  status:"Pending",
-  submitted:new Date().toLocaleDateString()
- };
- applications.push(application);
- saveData();
- this.reset();
- alert("Application submitted successfully! It is now waiting for admin review.");
- showPage("home");
+function saveUsers(users){
+localStorage.setItem("taskbridge_users",JSON.stringify(users));
+}
+
+document.getElementById("registerForm").addEventListener("submit",function(e){
+e.preventDefault();
+
+const role=document.getElementById("role").value;
+const users=getUsers();
+const email=document.getElementById("email").value.trim().toLowerCase();
+
+if(users.some(u=>u.email===email)){
+document.getElementById("registerMessage").innerHTML='<div class="notice">This email is already registered. Please login.</div>';
+return;
+}
+
+if(role==="professional"&&!document.getElementById("category").value){
+alert("Please select your service category.");
+return;
+}
+
+const user={
+id:Date.now(),
+role,
+name:document.getElementById("name").value.trim(),
+phone:document.getElementById("phone").value.trim(),
+email,
+password:document.getElementById("password").value,
+category:document.getElementById("category").value,
+experience:document.getElementById("experience").value,
+description:document.getElementById("description").value,
+location:document.getElementById("location").value,
+};
+
+users.push(user);
+saveUsers(users);
+currentUser=user;
+localStorage.setItem("taskbridge_session",email);
+
+this.reset();
+updateRole();
+showPage("dashboard");
 });
 
-function bookProvider(id){
- const provider=providers.find(p=>p.id===id);
- if(!provider)return;
- document.querySelector('input[name="providerId"]').value=id;
- document.getElementById("bookingProfessional").innerHTML=
-  `<div class="card"><h3>${safe(provider.name)}</h3><p>${safe(provider.skill)} · ${safe(provider.location)}</p></div>`;
- showPage("booking");
+document.getElementById("loginForm").addEventListener("submit",function(e){
+e.preventDefault();
+
+const email=document.getElementById("loginEmail").value.trim().toLowerCase();
+const password=document.getElementById("loginPassword").value;
+const user=getUsers().find(u=>u.email===email&&u.password===password);
+
+if(!user){
+document.getElementById("loginMessage").innerHTML='<div class="notice">Incorrect email or password.</div>';
+return;
 }
 
-document.getElementById("bookingForm").addEventListener("submit",function(event){
- event.preventDefault();
- const form=new FormData(this);
- const booking={
-  id:"book_"+Date.now(),
-  providerId:form.get("providerId"),
-  customer:form.get("customer").trim(),
-  phone:form.get("phone").trim(),
-  address:form.get("address").trim(),
-  details:form.get("details").trim(),
-  date:form.get("date"),
-  status:"Pending",
-  submitted:new Date().toLocaleDateString()
- };
- bookings.push(booking);
- saveData();
- this.reset();
- alert("Your booking request has been submitted!");
- showPage("home");
+currentUser=user;
+localStorage.setItem("taskbridge_session",email);
+showPage("dashboard");
 });
 
-function approveApplication(id){
- const application=applications.find(a=>a.id===id);
- if(!application||application.status!=="Pending")return;
+function loadDashboard(){
+if(!currentUser){
+const email=localStorage.getItem("taskbridge_session");
+currentUser=getUsers().find(u=>u.email===email);
+}
+if(!currentUser){showPage("login");return;}
 
- application.status="Approved";
+document.getElementById("welcome").textContent="Hello, "+currentUser.name+"!";
+document.getElementById("accountType").textContent="Account: "+currentUser.role;
 
- if(!providers.some(p=>p.id===application.id)){
-  providers.push({
-   id:application.id,
-   name:application.name,
-   skill:application.skill,
-   specialty:application.specialty,
-   location:application.location,
-   experience:application.experience,
-   price:application.price,
-   bio:application.bio,
-   status:"Approved",
-   demo:false
-  });
- }
- saveData();
- renderAdmin();
- renderHome();
- alert("Professional approved and added to the marketplace!");
+const customer=currentUser.role==="customer";
+document.getElementById("customerDashboard").classList.toggle("hidden",!customer);
+document.getElementById("professionalDashboard").classList.toggle("hidden",customer);
+
+if(customer){
+renderCategories("customerCategories");
+renderCustomerRequests();
+}else{
+document.getElementById("professionalInfo").textContent=
+currentUser.category+" | "+currentUser.experience+" | "+(currentUser.location||"Location not provided");
+renderProfessionalRequests();
+}
 }
 
-function rejectApplication(id){
- const application=applications.find(a=>a.id===id);
- if(!application||application.status!=="Pending")return;
- application.status="Rejected";
- saveData();
- renderAdmin();
+function requestService(category){
+if(!currentUser){
+chooseRole("customer");
+alert("Please create a customer account or login to request a service.");
+return;
+}
+if(currentUser.role!=="customer"){
+alert("Only customer accounts can request services.");
+return;
 }
 
-function updateBooking(id,status){
- const booking=bookings.find(b=>b.id===id);
- if(!booking)return;
- booking.status=status;
- saveData();
- renderAdmin();
+const requests=JSON.parse(localStorage.getItem("taskbridge_requests")||"[]");
+requests.push({
+id:Date.now(),
+customer:currentUser.email,
+customerName:currentUser.name,
+category,
+status:"Pending"
+});
+localStorage.setItem("taskbridge_requests",JSON.stringify(requests));
+alert("Your "+category+" service request has been created!");
+if(!document.getElementById("dashboard").classList.contains("hidden"))loadDashboard();
+else showPage("dashboard");
 }
 
-function renderAdmin(){
- const pending=applications.filter(a=>a.status==="Pending").length;
- const approved=applications.filter(a=>a.status==="Approved").length;
+function renderCustomerRequests(){
+const requests=JSON.parse(localStorage.getItem("taskbridge_requests")||"[]")
+.filter(r=>r.customer===currentUser.email);
 
- document.getElementById("totalApps").textContent=applications.length;
- document.getElementById("pendingApps").textContent=pending;
- document.getElementById("approvedApps").textContent=approved;
- document.getElementById("totalBookings").textContent=bookings.length;
-
- document.getElementById("applicationList").innerHTML=
- applications.length?applications.map(a=>`
-  <div class="card" style="margin-bottom:12px">
-   <h3>${safe(a.name)}</h3>
-   <p><strong>${safe(a.skill)}</strong> · ${safe(a.specialty)}</p>
-   <p class="muted">Location: ${safe(a.location)} | Phone: ${safe(a.phone)}</p>
-   <p>${safe(a.bio)}</p>
-   <p class="muted">Experience: ${safe(a.experience||"Not specified")} years</p>
-   <p class="muted">Certificate filename: ${safe(a.certificate||"Not supplied")}</p>
-   <p class="status ${safe(a.status)}">Status: ${safe(a.status)}</p>
-   ${a.status==="Pending"?`
-    <button class="primary" onclick="approveApplication('${safe(a.id)}')">Approve</button>
-    <button class="danger" onclick="rejectApplication('${safe(a.id)}')">Reject</button>
-   `:""}
-  </div>`).join(""):'<div class="empty">No applications submitted yet.</div>';
-
- document.getElementById("bookingList").innerHTML=
- bookings.length?bookings.map(b=>{
-  const provider=providers.find(p=>p.id===b.providerId);
-  return `
-   <div class="card" style="margin-bottom:12px">
-    <h3>${safe(b.customer)}</h3>
-    <p>Professional: ${safe(provider?.name||"Unknown")}</p>
-    <p>Phone: ${safe(b.phone)}</p>
-    <p>Address: ${safe(b.address)}</p>
-    <p>Job: ${safe(b.details)}</p>
-    <p>Preferred date: ${safe(b.date||"Not specified")}</p>
-    <p class="status ${safe(b.status)}">Status: ${safe(b.status)}</p>
-    ${b.status==="Pending"?`
-     <button class="primary" onclick="updateBooking('${safe(b.id)}','Accepted')">Accept</button>
-     <button class="danger" onclick="updateBooking('${safe(b.id)}','Rejected')">Reject</button>
-    `:""}
-    ${b.status==="Accepted"?`
-     <button class="secondary" onclick="updateBooking('${safe(b.id)}','Completed')">Mark Completed</button>
-    `:""}
-   </div>`;
- }).join(""):'<div class="empty">No bookings yet.</div>';
+document.getElementById("customerRequests").innerHTML=requests.length?
+requests.map(r=>`<div class="card"><h3>${r.category}</h3><p class="muted">Status: ${r.status}</p></div>`).join("")
+:"<p class='muted'>You haven't requested any services yet.</p>";
 }
 
-populateCategories();
-renderHome();
+function renderProfessionalRequests(){
+const requests=JSON.parse(localStorage.getItem("taskbridge_requests")||"[]")
+.filter(r=>r.category===currentUser.category);
+
+document.getElementById("professionalRequests").innerHTML=requests.length?
+requests.map(r=>`
+<div class="card">
+<h3>${r.category}</h3>
+<p>Customer: ${r.customerName}</p>
+<p class="muted">Status: ${r.status}</p>
+<button class="primary" onclick="acceptRequest(${r.id})">Accept Request</button>
+</div>`).join("")
+:"<p class='muted'>No requests available in your category yet.</p>";
+}
+
+function acceptRequest(id){
+const requests=JSON.parse(localStorage.getItem("taskbridge_requests")||"[]");
+const request=requests.find(r=>r.id===id);
+if(!request)return;
+request.status="Accepted by professional";
+localStorage.setItem("taskbridge_requests",JSON.stringify(requests));
+renderProfessionalRequests();
+alert("Request accepted!");
+}
+
+function logout(){
+currentUser=null;
+localStorage.removeItem("taskbridge_session");
+showPage("home");
+}
+
+renderCategories("homeCategories");
+renderCategories("allCategories");
+fillCategorySelect();
+
+const savedEmail=localStorage.getItem("taskbridge_session");
+if(savedEmail){
+currentUser=getUsers().find(u=>u.email===savedEmail)||null;
+if(currentUser)showPage("dashboard");
+}
 </script>
 
 </body>
