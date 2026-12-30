@@ -10,52 +10,51 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f4f7f7;color:#172b37}
-header{background:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.logo{font-size:23px;font-weight:800;color:#087c72}
-.logo small{display:block;font-size:10px;color:#71818b}
-button{cursor:pointer;font-weight:700}
-.primary{background:#087c72;color:white;border:0;border-radius:9px;padding:13px 17px}
-.secondary{background:#e5f4f0;color:#087c72;border:0;border-radius:9px;padding:11px}
-.danger{background:#fee2e2;color:#b42318;border:0;border-radius:9px;padding:11px}
-.hero{background:linear-gradient(130deg,#102b43,#087c72);color:white;padding:40px 6%;text-align:center}
-.hero h1{font-size:30px;margin:0 0 10px}
-.hero p{line-height:1.6}
-.search{display:flex;gap:8px;max-width:520px;margin:20px auto}
-input,select,textarea{width:100%;padding:13px;border:1px solid #dce5e5;border-radius:9px;font:inherit;background:white}
-.search button{background:white;color:#087c72;border:0;border-radius:9px;padding:12px}
-.container{max-width:1050px;margin:auto;padding:25px 5%}
-.title{font-size:21px;margin:10px 0 16px}
-.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.category{background:white;border:1px solid #e4ebeb;border-radius:12px;padding:15px 8px;text-align:center}
-.category span{display:block;font-size:27px;margin-bottom:8px}
-.providers{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-.provider,.panel{background:white;border:1px solid #e5eded;border-radius:12px;padding:16px}
-.provider h3{margin:0 0 6px}
-.muted{color:#71818b;font-size:13px;line-height:1.5}
-.price{font-weight:800;margin:12px 0}
-.form{display:grid;gap:12px;max-width:550px}
-.form label{font-size:13px;font-weight:700}
-.form input,.form select,.form textarea{margin-top:6px}
+header{background:#087c72;color:white;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:23px;font-weight:bold}
+.logo span{color:#b9f2df}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+button{border:0;border-radius:8px;padding:11px 15px;font-weight:bold;cursor:pointer}
+nav button{background:#ffffff20;color:white}
+nav button:hover{background:#ffffff40}
+.container{max-width:1050px;margin:25px auto;padding:0 16px}
+.hero{background:linear-gradient(130deg,#075e58,#0b9c8b);color:white;padding:40px 25px;border-radius:16px}
+.hero h1{font-size:34px;margin:0 0 12px}
+.hero p{line-height:1.6;max-width:600px}
+.primary{background:#087c72;color:white}
+.secondary{background:#e1f3ef;color:#087c72}
+.danger{background:#ffe6e6;color:#a32222}
+.white{background:white;color:#087c72}
+.section{margin-top:28px}
+.section h2{margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:white;padding:18px;border-radius:12px;box-shadow:0 3px 14px #102c3210}
+.card h3{margin-top:0}
+.category{font-size:14px;color:#087c72;font-weight:bold}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d5dfdf;border-radius:8px;margin:7px 0 14px;font:inherit;background:white}
+textarea{min-height:90px;resize:vertical}
+label{font-weight:bold;font-size:14px}
+form{background:white;padding:20px;border-radius:12px;max-width:650px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.muted{color:#718087;font-size:13px;line-height:1.5}
+.tag{display:inline-block;background:#e1f3ef;color:#087c72;padding:5px 9px;border-radius:20px;font-size:12px;font-weight:bold}
+.status{font-weight:bold;font-size:13px}
+.status.Pending{color:#b36b00}
+.status.Approved{color:#087c72}
+.status.Rejected{color:#b42323}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.stat{background:white;padding:17px;border-radius:10px}
+.stat strong{display:block;font-size:25px;margin-top:8px}
+hr{border:0;border-top:1px solid #e8eeee;margin:18px 0}
+footer{text-align:center;padding:30px;color:#718087;font-size:13px}
 .hidden{display:none!important}
-.notice{background:#e5f4f0;padding:14px;border-radius:9px;color:#075c50;margin:12px 0}
-.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:28px 0 14px}
-footer{text-align:center;padding:25px;color:#71818b;font-size:12px;background:white;margin-top:30px}
-.back{border:0;background:transparent;color:#087c72;padding:12px 0}
-.admin-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
-.stat{background:#edf7f5;padding:17px;border-radius:10px}
-.stat strong{font-size:24px;display:block;color:#087c72;margin-bottom:5px}
-.admin-item{border:1px solid #e4ebeb;padding:15px;border-radius:10px;margin:12px 0;background:white}
-.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.status{display:inline-block;padding:5px 9px;border-radius:6px;font-size:12px;font-weight:bold}
-.pending{background:#fff2cc;color:#8a6100}
-.approved{background:#dcfce7;color:#166534}
-.rejected{background:#fee2e2;color:#b42318}
-@media(max-width:560px){
-.categories{grid-template-columns:repeat(2,1fr)}
-.providers{grid-template-columns:1fr}
-.hero h1{font-size:25px}
-.search{flex-direction:column}
-.admin-stats{grid-template-columns:1fr 1fr}
+.notice{background:#fff7df;color:#765000;padding:12px;border-radius:8px;font-size:13px;line-height:1.5;margin:15px 0}
+.empty{background:white;padding:25px;border-radius:10px;color:#718087;text-align:center}
+@media(max-width:600px){
+ .hero h1{font-size:27px}
+ .form-row{grid-template-columns:1fr}
+ header{align-items:flex-start}
+ nav{width:100%}
 }
 </style>
 </head>
@@ -63,484 +62,410 @@ footer{text-align:center;padding:25px;color:#71818b;font-size:12px;background:wh
 <body>
 
 <header>
- <div class="logo">
-  TaskBridge
-  <small>BY NORTHSTAR TECHNOLOGIES</small>
- </div>
- <div style="display:flex;gap:8px;flex-wrap:wrap">
-  <button class="secondary" onclick="showPage('adminPage')">Admin Dashboard</button>
-  <button class="primary" onclick="showPage('providerPage')">Join as provider</button>
- </div>
+ <div class="logo">Task<span>Bridge</span></div>
+ <nav>
+  <button onclick="showPage('home')">Home</button>
+  <button onclick="showPage('services')">Services</button>
+  <button onclick="showPage('register')">Join as Professional</button>
+  <button onclick="showPage('admin')">Admin</button>
+ </nav>
 </header>
-
-<section class="hero">
- <h1>Your services. One bridge.</h1>
- <p>Find trusted professionals for your everyday needs.</p>
- <div class="search">
-  <input id="search" placeholder="Search plumbing, cleaning, design...">
-  <button onclick="searchServices()">Search</button>
- </div>
- <p style="font-size:12px">Starting in Kaduna, Nigeria</p>
-</section>
 
 <main class="container">
 
-<!-- HOME PAGE -->
 <section id="homePage">
- <h2 class="title">Explore services</h2>
-
- <div class="categories">
-  <button class="category" onclick="filter('Plumbing')"><span>🔧</span><b>Plumbing</b></button>
-  <button class="category" onclick="filter('Electrical')"><span>💡</span><b>Electrical</b></button>
-  <button class="category" onclick="filter('Cleaning')"><span>🧹</span><b>Cleaning</b></button>
-  <button class="category" onclick="filter('Technology')"><span>💻</span><b>Technology</b></button>
-  <button class="category" onclick="filter('Carpentry')"><span>🪚</span><b>Carpentry</b></button>
-  <button class="category" onclick="filter('Painting')"><span>🎨</span><b>Painting</b></button>
-  <button class="category" onclick="filter('Moving')"><span>🚚</span><b>Moving</b></button>
-  <button class="category" onclick="filter('Photography')"><span>📸</span><b>Photography</b></button>
+ <div class="hero">
+  <h1>Find the right professional. Get the job done.</h1>
+  <p>TaskBridge connects individuals and businesses with skilled professionals and service providers.</p>
+  <button class="white" onclick="showPage('services')">Find a Professional</button>
+  <button class="primary" onclick="showPage('register')">Become a Professional</button>
  </div>
 
- <div class="toolbar">
-  <h2 class="title" id="listTitle">Available professionals</h2>
-  <button onclick="filter('All')" class="secondary">Clear filter</button>
+ <div class="section">
+  <h2>Explore service categories</h2>
+  <div class="grid" id="homeCategories"></div>
  </div>
 
- <div id="providers" class="providers"></div>
+ <div class="section">
+  <h2>Featured professionals</h2>
+  <div class="grid" id="featuredProviders"></div>
+ </div>
 </section>
 
-<!-- BOOKING PAGE -->
+<section id="servicesPage" class="hidden">
+ <h2>Find a Professional</h2>
+ <p class="muted">Search for a service or browse approved professionals.</p>
+ <input id="searchBox" placeholder="Search services, skills or locations..." oninput="renderProviders()">
+ <div class="grid" id="providerList"></div>
+</section>
+
+<section id="registerPage" class="hidden">
+ <h2>Professional Registration</h2>
+ <p class="muted">Create your professional profile and submit your application for review.</p>
+
+ <form id="providerForm">
+  <label>Full name *</label>
+  <input name="name" required placeholder="Your full name">
+
+  <div class="form-row">
+   <div>
+    <label>Phone number *</label>
+    <input name="phone" required type="tel" placeholder="08012345678">
+   </div>
+   <div>
+    <label>Email address</label>
+    <input name="email" type="email" placeholder="you@example.com">
+   </div>
+  </div>
+
+  <label>Professional category *</label>
+  <select name="skill" required>
+   <option value="">Choose your profession</option>
+  </select>
+
+  <label>Specific skill or service *</label>
+  <input name="specialty" required placeholder="e.g. Residential electrical installation">
+
+  <div class="form-row">
+   <div>
+    <label>City / Location *</label>
+    <input name="location" required placeholder="e.g. Kaduna">
+   </div>
+   <div>
+    <label>Years of experience</label>
+    <input name="experience" type="number" min="0" placeholder="e.g. 3">
+   </div>
+  </div>
+
+  <label>Starting price (₦)</label>
+  <input name="price" type="number" min="0" placeholder="Your starting price">
+
+  <label>Professional description *</label>
+  <textarea name="bio" required placeholder="Tell customers about your experience and services"></textarea>
+
+  <label>Upload qualification / certificate</label>
+  <input name="certificate" type="file" accept=".pdf,.jpg,.jpeg,.png">
+  <p class="muted">Certificate uploads are represented by their filenames in this demo. Actual secure document storage will be added later.</p>
+
+  <label>Upload profile photo</label>
+  <input name="photo" type="file" accept="image/*">
+
+  <label style="display:flex;gap:8px;align-items:flex-start;font-weight:normal">
+   <input type="checkbox" required style="width:auto;margin:2px 0">
+   I confirm that the information I provided is accurate.
+  </label>
+
+  <button class="primary" type="submit">Submit Application</button>
+ </form>
+</section>
+
 <section id="bookingPage" class="hidden">
- <button class="back" onclick="showPage('homePage')">← Back</button>
- <div class="panel">
-  <h2>Request a service</h2>
-  <p id="selectedProvider" class="muted"></p>
-
-  <form class="form" id="bookingForm">
-   <label>Your name
-    <input id="customerName" required>
-   </label>
-
-   <label>Phone number
-    <input id="customerPhone" type="tel" required>
-   </label>
-
-   <label>Service address
-    <input id="address" required placeholder="Area, street, Kaduna">
-   </label>
-
-   <label>Preferred date
-    <input id="date" type="date" required>
-   </label>
-
-   <label>Describe the work
-    <textarea id="details" rows="4" required></textarea>
-   </label>
-
-   <button class="primary" type="submit">Submit booking request</button>
-  </form>
- </div>
+ <h2>Book a Professional</h2>
+ <div id="bookingProfessional"></div>
+ <form id="bookingForm">
+  <input type="hidden" name="providerId">
+  <label>Your full name *</label>
+  <input name="customer" required placeholder="Your name">
+  <label>Phone number *</label>
+  <input name="phone" required type="tel" placeholder="Your phone number">
+  <label>Service address *</label>
+  <input name="address" required placeholder="Where is the job located?">
+  <label>Describe the job *</label>
+  <textarea name="details" required placeholder="Explain what you need done"></textarea>
+  <label>Preferred date</label>
+  <input name="date" type="date">
+  <button class="primary" type="submit">Submit Booking Request</button>
+  <button type="button" class="secondary" onclick="showPage('services')">Cancel</button>
+ </form>
 </section>
 
-<!-- PROVIDER REGISTRATION -->
-<section id="providerPage" class="hidden">
- <button class="back" onclick="showPage('homePage')">← Back</button>
-
- <div class="panel">
-  <h2>Professional Registration</h2>
-  <p class="muted">Join TaskBridge and connect with customers across Nigeria.</p>
-
-  <form class="form" id="providerForm">
-
-   <label>Full name
-    <input id="providerName" required>
-   </label>
-
-   <label>Phone number
-    <input id="providerPhone" type="tel" required>
-   </label>
-
-   <label>Email address
-    <input id="providerEmail" type="email" required>
-   </label>
-
-   <label>Residential address / Location
-    <input id="providerLocation" required placeholder="Area, city, state">
-   </label>
-
-   <label>Professional category
-    <select id="providerSkill" required>
-     <option>Plumbing</option>
-     <option>Electrical</option>
-     <option>Cleaning</option>
-     <option>Technology</option>
-     <option>Carpentry</option>
-     <option>Painting</option>
-     <option>Moving</option>
-     <option>Photography</option>
-     <option>Other professional services</option>
-    </select>
-   </label>
-
-   <label>Professional qualifications
-    <input id="providerQualification" placeholder="Degree, diploma, trade qualification">
-   </label>
-
-   <label>Years of experience
-    <input id="providerYears" type="number" min="0" max="60" required>
-   </label>
-
-   <label>Describe your services
-    <textarea id="providerDescription" rows="4" required></textarea>
-   </label>
-
-   <label>Upload professional certificate (PDF or image)
-    <input id="providerCertificate" type="file" accept=".pdf,image/*">
-   </label>
-
-   <label>Upload profile photo
-    <input id="providerPhoto" type="file" accept="image/*">
-   </label>
-
-   <label>
-    <input type="checkbox" id="providerConsent" required style="width:auto">
-    I confirm that my information is accurate.
-   </label>
-
-   <button class="primary" type="submit">Submit for Verification</button>
-  </form>
- </div>
-</section>
-
-<!-- RESULT PAGE -->
-<section id="resultPage" class="hidden">
- <div class="panel">
-  <h2 id="resultTitle">Request received!</h2>
-  <div id="resultText" class="notice"></div>
-  <button class="primary" onclick="showPage('homePage')">Explore more services</button>
- </div>
-</section>
-
-<!-- ADMIN DASHBOARD -->
 <section id="adminPage" class="hidden">
-
- <button class="back" onclick="showPage('homePage')">← Back to website</button>
-
  <h2>TaskBridge Admin Dashboard</h2>
- <p class="muted">Northstar Technologies · Platform Management</p>
+ <div class="notice">Demo admin area: this page has no login protection yet. Do not use it to manage real customer information or payments.</div>
 
- <div class="admin-stats">
-  <div class="stat">
-   <strong id="totalProviders">0</strong>
-   <span>Professionals</span>
-  </div>
-
-  <div class="stat">
-   <strong id="pendingCount">0</strong>
-   <span>Pending applications</span>
-  </div>
-
-  <div class="stat">
-   <strong id="bookingCount">0</strong>
-   <span>Booking requests</span>
-  </div>
+ <div class="stats">
+  <div class="stat">Applications<strong id="totalApps">0</strong></div>
+  <div class="stat">Pending<strong id="pendingApps">0</strong></div>
+  <div class="stat">Approved<strong id="approvedApps">0</strong></div>
+  <div class="stat">Bookings<strong id="totalBookings">0</strong></div>
  </div>
 
- <div class="panel">
-  <h3>Professional Applications</h3>
-  <p class="muted">Review applications before approving professionals.</p>
+ <div class="section">
+  <h2>Professional Applications</h2>
   <div id="applicationList"></div>
  </div>
 
- <div class="panel" style="margin-top:18px">
-  <h3>Booking Management</h3>
-  <p class="muted">View customer service requests.</p>
+ <div class="section">
+  <h2>Customer Bookings</h2>
   <div id="bookingList"></div>
  </div>
-
 </section>
 
 </main>
 
 <footer>
- TASKBRIDGE © 2027<br>
- A Northstar Technologies company.<br>
- Connecting people. Creating opportunities.
+ TaskBridge by Northstar Technologies<br>
+ Connecting people with trusted professionals.
 </footer>
 
 <script>
-
-const demoProviders=[
- {name:"Musa Ibrahim",skill:"Plumbing",area:"Kaduna North",price:8000,rating:4.8},
- {name:"Amina Yusuf",skill:"Cleaning",area:"Ungwan Rimi",price:6000,rating:4.9},
- {name:"John Peter",skill:"Electrical",area:"Barnawa",price:10000,rating:4.7},
- {name:"Sarah James",skill:"Technology",area:"Kaduna South",price:15000,rating:4.9},
- {name:"Bala Sani",skill:"Carpentry",area:"Malali",price:12000,rating:4.6},
- {name:"Grace Daniel",skill:"Painting",area:"Kawo",price:18000,rating:4.8},
- {name:"Ibrahim Adamu",skill:"Moving",area:"Kaduna",price:12000,rating:4.7},
- {name:"Mary James",skill:"Photography",area:"Kaduna",price:20000,rating:4.9}
+const categories = [
+ "Home Repairs","Electrical Services","Plumbing","Cleaning",
+ "Construction","Carpentry","Painting","Beauty & Personal Care",
+ "Transport & Logistics","Technology & IT","Graphic Design",
+ "Web Development","Education & Tutoring","Business Services",
+ "Photography","Event Services","Fashion & Tailoring",
+ "Agriculture","Automotive","Healthcare Support","Legal Services",
+ "Accounting & Finance","Marketing","Security Services",
+ "Engineering","Other Professional Services"
 ];
 
-let applications=[];
-let bookings=[];
-let currentProvider=null;
-let activeFilter="All";
-let searchText="";
+const starterProviders = [
+ {id:"demo1",name:"Aminu Musa",skill:"Electrical Services",specialty:"Electrical installation",location:"Kaduna",experience:"5",price:15000,bio:"Experienced electrician for residential and commercial work.",status:"Approved",demo:true},
+ {id:"demo2",name:"Grace James",skill:"Graphic Design",specialty:"Brand identity and design",location:"Kaduna",experience:"4",price:10000,bio:"Creative graphic designer helping businesses build their brands.",status:"Approved",demo:true},
+ {id:"demo3",name:"Ibrahim Bello",skill:"Plumbing",specialty:"Repairs and installations",location:"Kaduna",experience:"6",price:12000,bio:"Professional plumbing services for homes and businesses.",status:"Approved",demo:true}
+];
+
+function loadData(key,fallback){
+ try{
+  const value=JSON.parse(localStorage.getItem(key));
+  return Array.isArray(value)?value:fallback;
+ }catch(e){return fallback}
+}
+
+let applications=loadData("tb_applications",[]);
+let providers=loadData("tb_providers",starterProviders);
+let bookings=loadData("tb_bookings",[]);
+
+function saveData(){
+ localStorage.setItem("tb_applications",JSON.stringify(applications));
+ localStorage.setItem("tb_providers",JSON.stringify(providers));
+ localStorage.setItem("tb_bookings",JSON.stringify(bookings));
+}
 
 function safe(value){
- return String(value??"").replace(/[&<>"']/g,function(c){
-  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
- });
+ return String(value??"").replace(/[&<>"']/g,char=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[char]));
 }
 
 function money(value){
- return "₦"+Number(value).toLocaleString("en-NG");
+ return "₦"+Number(value||0).toLocaleString("en-NG");
 }
 
 function showPage(page){
- ["homePage","bookingPage","providerPage","resultPage","adminPage"].forEach(id=>{
-  document.getElementById(id).classList.toggle("hidden",id!==page);
- });
-
- if(page==="adminPage") renderAdmin();
-
+ document.querySelectorAll("main section").forEach(section=>section.classList.add("hidden"));
+ const target=document.getElementById(page+"Page");
+ if(target)target.classList.remove("hidden");
+ if(page==="home")renderHome();
+ if(page==="services")renderProviders();
+ if(page==="admin")renderAdmin();
  window.scrollTo(0,0);
 }
 
-function render(){
-
- const matches=demoProviders.filter(p=>{
-  const category=activeFilter==="All"||p.skill===activeFilter;
-  const text=(p.name+" "+p.skill+" "+p.area).toLowerCase();
-  return category&&text.includes(searchText.toLowerCase());
+function populateCategories(){
+ document.querySelectorAll('select[name="skill"]').forEach(select=>{
+  categories.forEach(category=>{
+   const option=document.createElement("option");
+   option.value=category;
+   option.textContent=category;
+   select.appendChild(option);
+  });
  });
-
- document.getElementById("listTitle").textContent=
- activeFilter==="All"?"Available professionals":activeFilter+" professionals";
-
- const list=document.getElementById("providers");
-
- if(!matches.length){
-  list.innerHTML='<div class="panel">No matching professionals found. Try another search.</div>';
-  return;
- }
-
- list.innerHTML=matches.map(p=>`
-  <article class="provider">
-   <h3>${safe(p.name)}</h3>
-   <div class="muted">${safe(p.skill)} · ${safe(p.area)}</div>
-   <div class="muted">★ ${safe(p.rating)} · ${p.demo?"Demo profile":"Approved professional"}</div>
-   <div class="price">${money(p.price)} <span class="muted">starting from</span></div>
-   <button class="primary" style="width:100%" onclick="openBooking('${safe(p.name)}')">View & book</button>
-  </article>
- `).join("");
 }
 
-function filter(category){
- activeFilter=category;
- render();
+function providerCard(provider){
+ return `
+ <div class="card">
+  <span class="tag">${safe(provider.skill)}</span>
+  <h3>${safe(provider.name)}</h3>
+  <p>${safe(provider.specialty||provider.skill)}</p>
+  <p class="muted">${safe(provider.location)} · ${safe(provider.experience||"Not specified")} years experience</p>
+  <p>${safe(provider.bio||"Professional service provider.")}</p>
+  <p><strong>Starting from ${money(provider.price)}</strong></p>
+  <p class="muted">✓ ${provider.demo?"Sample profile":"Approved professional"}</p>
+  <button class="primary" onclick="bookProvider('${safe(provider.id)}')">Book Professional</button>
+ </div>`;
 }
 
-function searchServices(){
- searchText=document.getElementById("search").value.trim();
- activeFilter="All";
- render();
+function renderHome(){
+ document.getElementById("homeCategories").innerHTML=categories.slice(0,8).map(category=>`
+  <div class="card">
+   <h3>${safe(category)}</h3>
+   <button class="secondary" onclick="searchCategory('${safe(category)}')">Explore</button>
+  </div>`).join("");
+
+ const approved=providers.filter(p=>p.status==="Approved");
+ document.getElementById("featuredProviders").innerHTML=
+  approved.length?approved.slice(0,6).map(providerCard).join(""):'<div class="empty">No approved professionals yet.</div>';
 }
 
-function openBooking(name){
- currentProvider=demoProviders.find(p=>p.name===name);
- if(!currentProvider)return;
-
- document.getElementById("selectedProvider").textContent=
- currentProvider.name+" · "+currentProvider.skill+" · Starting from "+money(currentProvider.price);
-
- showPage("bookingPage");
+function searchCategory(category){
+ showPage("services");
+ document.getElementById("searchBox").value=category;
+ renderProviders();
 }
 
-document.getElementById("bookingForm").addEventListener("submit",function(e){
+function renderProviders(){
+ const query=(document.getElementById("searchBox")?.value||"").toLowerCase();
+ const found=providers.filter(p=>{
+  if(p.status!=="Approved")return false;
+  const content=[p.name,p.skill,p.specialty,p.location,p.bio].join(" ").toLowerCase();
+  return content.includes(query);
+ });
+ document.getElementById("providerList").innerHTML=
+  found.length?found.map(providerCard).join(""):'<div class="empty">No matching approved professionals found.</div>';
+}
 
- e.preventDefault();
-
- if(!currentProvider)return;
-
- const booking={
-  id:"TB-"+Date.now(),
-  customer:document.getElementById("customerName").value.trim(),
-  phone:document.getElementById("customerPhone").value.trim(),
-  address:document.getElementById("address").value.trim(),
-  date:document.getElementById("date").value,
-  details:document.getElementById("details").value.trim(),
-  professional:currentProvider.name,
-  skill:currentProvider.skill,
-  status:"Pending"
- };
-
- bookings.push(booking);
-
- document.getElementById("resultTitle").textContent="Booking request received!";
- document.getElementById("resultText").textContent=
- "Thank you, "+booking.customer+". Your request for "+booking.skill+
- " with "+booking.professional+" has been recorded in this demo.";
-
- this.reset();
- showPage("resultPage");
-});
-
-document.getElementById("providerForm").addEventListener("submit",function(e){
-
- e.preventDefault();
-
- const certificate=document.getElementById("providerCertificate").files[0];
- const photo=document.getElementById("providerPhoto").files[0];
-
+document.getElementById("providerForm").addEventListener("submit",function(event){
+ event.preventDefault();
+ const form=new FormData(this);
  const application={
-  id:"APP-"+Date.now(),
-  name:document.getElementById("providerName").value.trim(),
-  phone:document.getElementById("providerPhone").value.trim(),
-  email:document.getElementById("providerEmail").value.trim(),
-  location:document.getElementById("providerLocation").value.trim(),
-  skill:document.getElementById("providerSkill").value,
-  qualification:document.getElementById("providerQualification").value.trim(),
-  years:document.getElementById("providerYears").value,
-  description:document.getElementById("providerDescription").value.trim(),
-  certificate:certificate?certificate.name:"Not provided",
-  photo:photo?photo.name:"Not provided",
-  status:"Pending"
+  id:"app_"+Date.now(),
+  name:form.get("name").trim(),
+  phone:form.get("phone").trim(),
+  email:form.get("email").trim(),
+  skill:form.get("skill"),
+  specialty:form.get("specialty").trim(),
+  location:form.get("location").trim(),
+  experience:form.get("experience"),
+  price:Number(form.get("price")||0),
+  bio:form.get("bio").trim(),
+  certificate:form.get("certificate")?.name||"",
+  photo:form.get("photo")?.name||"",
+  status:"Pending",
+  submitted:new Date().toLocaleDateString()
  };
-
  applications.push(application);
-
- document.getElementById("resultTitle").textContent="Application submitted!";
- document.getElementById("resultText").textContent=
- "Thank you, "+application.name+". Your professional registration is now pending admin review in this demo.";
-
+ saveData();
  this.reset();
- showPage("resultPage");
+ alert("Application submitted successfully! It is now waiting for admin review.");
+ showPage("home");
 });
 
-function renderAdmin(){
-
- document.getElementById("totalProviders").textContent=demoProviders.length;
- document.getElementById("pendingCount").textContent=
- applications.filter(a=>a.status==="Pending").length;
- document.getElementById("bookingCount").textContent=bookings.length;
-
- const appList=document.getElementById("applicationList");
-
- if(!applications.length){
-  appList.innerHTML='<p class="muted">No applications received yet.</p>';
- }else{
-
-  appList.innerHTML=applications.map((a,i)=>`
-   <div class="admin-item">
-    <h3>${safe(a.name)}</h3>
-    <p class="muted">${safe(a.skill)} · ${safe(a.location)}</p>
-    <p><b>Phone:</b> ${safe(a.phone)}</p>
-    <p><b>Email:</b> ${safe(a.email)}</p>
-    <p><b>Qualification:</b> ${safe(a.qualification||"Not specified")}</p>
-    <p><b>Experience:</b> ${safe(a.years)} years</p>
-    <p><b>Services:</b> ${safe(a.description)}</p>
-    <p><b>Certificate filename:</b> ${safe(a.certificate)}</p>
-    <p><b>Profile photo filename:</b> ${safe(a.photo)}</p>
-    <p><b>Status:</b> <span class="status ${a.status.toLowerCase()}">${safe(a.status)}</span></p>
-
-    ${a.status==="Pending"?`
-     <div class="admin-actions">
-      <button class="primary" onclick="approveApplication(${i})">Approve</button>
-      <button class="danger" onclick="rejectApplication(${i})">Reject</button>
-     </div>
-    `:""}
-   </div>
-  `).join("");
- }
-
- const bookingList=document.getElementById("bookingList");
-
- if(!bookings.length){
-  bookingList.innerHTML='<p class="muted">No bookings received yet.</p>';
- }else{
-
-  bookingList.innerHTML=bookings.map((b,i)=>`
-   <div class="admin-item">
-    <h3>${safe(b.customer)}</h3>
-    <p><b>Professional:</b> ${safe(b.professional)}</p>
-    <p><b>Service:</b> ${safe(b.skill)}</p>
-    <p><b>Phone:</b> ${safe(b.phone)}</p>
-    <p><b>Address:</b> ${safe(b.address)}</p>
-    <p><b>Date:</b> ${safe(b.date)}</p>
-    <p><b>Details:</b> ${safe(b.details)}</p>
-    <p><b>Status:</b> ${safe(b.status)}</p>
-    ${b.status==="Pending"?`
-     <button class="primary" onclick="completeBooking(${i})">Mark completed</button>
-    `:""}
-   </div>
-  `).join("");
- }
+function bookProvider(id){
+ const provider=providers.find(p=>p.id===id);
+ if(!provider)return;
+ document.querySelector('input[name="providerId"]').value=id;
+ document.getElementById("bookingProfessional").innerHTML=
+  `<div class="card"><h3>${safe(provider.name)}</h3><p>${safe(provider.skill)} · ${safe(provider.location)}</p></div>`;
+ showPage("booking");
 }
 
-function approveApplication(index){
+document.getElementById("bookingForm").addEventListener("submit",function(event){
+ event.preventDefault();
+ const form=new FormData(this);
+ const booking={
+  id:"book_"+Date.now(),
+  providerId:form.get("providerId"),
+  customer:form.get("customer").trim(),
+  phone:form.get("phone").trim(),
+  address:form.get("address").trim(),
+  details:form.get("details").trim(),
+  date:form.get("date"),
+  status:"Pending",
+  submitted:new Date().toLocaleDateString()
+ };
+ bookings.push(booking);
+ saveData();
+ this.reset();
+ alert("Your booking request has been submitted!");
+ showPage("home");
+});
 
- const a=applications[index];
+function approveApplication(id){
+ const application=applications.find(a=>a.id===id);
+ if(!application||application.status!=="Pending")return;
 
- if(!a||a.status!=="Pending")return;
+ application.status="Approved";
 
- a.status="Approved";
-
- const exists=demoProviders.some(p=>p.name===a.name);
-
- if(!exists){
-  demoProviders.push({
-   name:a.name,
-   skill:a.skill,
-   area:a.location,
-   price:0,
-   rating:"New",
+ if(!providers.some(p=>p.id===application.id)){
+  providers.push({
+   id:application.id,
+   name:application.name,
+   skill:application.skill,
+   specialty:application.specialty,
+   location:application.location,
+   experience:application.experience,
+   price:application.price,
+   bio:application.bio,
+   status:"Approved",
    demo:false
   });
  }
+ saveData();
+ renderAdmin();
+ renderHome();
+ alert("Professional approved and added to the marketplace!");
+}
 
- render();
+function rejectApplication(id){
+ const application=applications.find(a=>a.id===id);
+ if(!application||application.status!=="Pending")return;
+ application.status="Rejected";
+ saveData();
  renderAdmin();
 }
 
- const a=applications[index];
-
- if(!a||a.status!=="Pending")return;
-
- a.status="Approved";
-
- demoProviders.push({
-  name:a.name,
-  skill:a.skill,
-  area:a.location,
-  price:0,
-  rating:"New",
-  demo:false
- });
-
- renderAdmin();
- render();
-}
-
-function rejectApplication(index){
-
- const a=applications[index];
-
- if(!a||a.status!=="Pending")return;
-
- a.status="Rejected";
+function updateBooking(id,status){
+ const booking=bookings.find(b=>b.id===id);
+ if(!booking)return;
+ booking.status=status;
+ saveData();
  renderAdmin();
 }
 
-function completeBooking(index){
+function renderAdmin(){
+ const pending=applications.filter(a=>a.status==="Pending").length;
+ const approved=applications.filter(a=>a.status==="Approved").length;
 
- if(!bookings[index])return;
+ document.getElementById("totalApps").textContent=applications.length;
+ document.getElementById("pendingApps").textContent=pending;
+ document.getElementById("approvedApps").textContent=approved;
+ document.getElementById("totalBookings").textContent=bookings.length;
 
- bookings[index].status="Completed";
- renderAdmin();
+ document.getElementById("applicationList").innerHTML=
+ applications.length?applications.map(a=>`
+  <div class="card" style="margin-bottom:12px">
+   <h3>${safe(a.name)}</h3>
+   <p><strong>${safe(a.skill)}</strong> · ${safe(a.specialty)}</p>
+   <p class="muted">Location: ${safe(a.location)} | Phone: ${safe(a.phone)}</p>
+   <p>${safe(a.bio)}</p>
+   <p class="muted">Experience: ${safe(a.experience||"Not specified")} years</p>
+   <p class="muted">Certificate filename: ${safe(a.certificate||"Not supplied")}</p>
+   <p class="status ${safe(a.status)}">Status: ${safe(a.status)}</p>
+   ${a.status==="Pending"?`
+    <button class="primary" onclick="approveApplication('${safe(a.id)}')">Approve</button>
+    <button class="danger" onclick="rejectApplication('${safe(a.id)}')">Reject</button>
+   `:""}
+  </div>`).join(""):'<div class="empty">No applications submitted yet.</div>';
+
+ document.getElementById("bookingList").innerHTML=
+ bookings.length?bookings.map(b=>{
+  const provider=providers.find(p=>p.id===b.providerId);
+  return `
+   <div class="card" style="margin-bottom:12px">
+    <h3>${safe(b.customer)}</h3>
+    <p>Professional: ${safe(provider?.name||"Unknown")}</p>
+    <p>Phone: ${safe(b.phone)}</p>
+    <p>Address: ${safe(b.address)}</p>
+    <p>Job: ${safe(b.details)}</p>
+    <p>Preferred date: ${safe(b.date||"Not specified")}</p>
+    <p class="status ${safe(b.status)}">Status: ${safe(b.status)}</p>
+    ${b.status==="Pending"?`
+     <button class="primary" onclick="updateBooking('${safe(b.id)}','Accepted')">Accept</button>
+     <button class="danger" onclick="updateBooking('${safe(b.id)}','Rejected')">Reject</button>
+    `:""}
+    ${b.status==="Accepted"?`
+     <button class="secondary" onclick="updateBooking('${safe(b.id)}','Completed')">Mark Completed</button>
+    `:""}
+   </div>`;
+ }).join(""):'<div class="empty">No bookings yet.</div>';
 }
 
-render();
-
+populateCategories();
+renderHome();
 </script>
+
 </body>
 </html>
