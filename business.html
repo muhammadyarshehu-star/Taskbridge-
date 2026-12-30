@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaskBridge Business</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f3f6fa;color:#172b40}
+header{background:#102b46;color:white;padding:22px}
+header p{color:#b8c8d8}
+.container{max-width:1000px;margin:auto;padding:20px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+button{border:0;border-radius:8px;padding:12px;background:#087f68;color:white;cursor:pointer}
+nav button{background:white;color:#17334e}
+nav button.active{background:#087f68;color:white}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.card,.panel{background:white;padding:18px;border-radius:12px;margin-bottom:16px}
+.card small{color:#68798a}
+.number{font-size:27px;font-weight:bold;margin-top:8px}
+.page{display:none}
+.page.active{display:block}
+table{width:100%;border-collapse:collapse;margin-top:15px}
+td,th{text-align:left;padding:12px;border-bottom:1px solid #eee}
+.status{color:#a36b00}
+.done{color:green}
+footer{text-align:center;color:#778;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h2>TaskBridge Business</h2>
+<p>Property & Facility Management</p>
+</header>
+<main class="container">
+<nav>
+<button class="active" onclick="show('dashboard',this)">Dashboard</button>
+<button onclick="show('properties',this)">Properties</button>
+<button onclick="show('jobs',this)">Work Orders</button>
+<button onclick="show('team',this)">Professionals</button>
+</nav>
+
+<section id="dashboard" class="page active">
+<h2>Business Overview</h2>
+<p>Welcome to your TaskBridge workspace.</p>
+<div class="cards">
+<div class="card"><small>Total Properties</small><div class="number" id="pc">12</div></div>
+<div class="card"><small>Open Work Orders</small><div class="number" id="jc">8</div></div>
+<div class="card"><small>Professionals</small><div class="number">24</div></div>
+<div class="card"><small>Completed Jobs</small><div class="number">36</div></div>
+</div>
+<div class="panel">
+<h3>Recent Work Orders</h3>
+<table><tr><th>Issue</th><th>Property</th><th>Status</th></tr>
+<tr><td>Water leakage</td><td>Building A</td><td class="status">Pending</td></tr>
+<tr><td>Electrical repair</td><td>Building B</td><td class="status">In progress</td></tr>
+<tr><td>Air conditioning</td><td>Building C</td><td class="done">Completed</td></tr>
+</table>
+</div>
+</section>
+
+<section id="properties" class="page">
+<h2>Properties</h2>
+<div class="panel">
+<button onclick="addProperty()">+ Add Property</button>
+<table><tbody id="propertyList">
+<tr><th>Property</th><th>Location</th></tr>
+<tr><td>Building A</td><td>London</td></tr>
+<tr><td>Building B</td><td>Manchester</td></tr>
+</tbody></table>
+</div>
+</section>
+
+<section id="jobs" class="page">
+<h2>Work Orders</h2>
+<div class="panel">
+<button onclick="addJob()">+ Create Work Order</button>
+<table><tbody id="jobList">
+<tr><th>Issue</th><th>Property</th><th>Status</th></tr>
+<tr><td>Water leakage</td><td>Building A</td><td>Pending</td></tr>
+</tbody></table>
+</div>
+</section>
+
+<section id="team" class="page">
+<h2>Professionals</h2>
+<div class="panel">
+<table>
+<tr><th>Name</th><th>Specialty</th><th>Verification</th></tr>
+<tr><td>James Wilson</td><td>Plumbing</td><td class="done">Verified</td></tr>
+<tr><td>Sarah Miller</td><td>Electrical</td><td class="done">Verified</td></tr>
+<tr><td>David Brown</td><td>Cleaning</td><td class="status">Pending</td></tr>
+</table>
+</div>
+</section>
+</main>
+<footer>TaskBridge Business | NORTHSTAR CORPORATION</footer>
+
+<script>
+function show(id,btn){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+}
+function addProperty(){
+let n=prompt("Property name?");
+if(!n)return;
+let l=prompt("Location?");
+if(!l)return;
+let r=document.createElement('tr');
+[n,l].forEach(v=>{let c=document.createElement('td');c.textContent=v;r.appendChild(c)});
+document.getElementById('propertyList').appendChild(r);
+document.getElementById('pc').textContent++;
+}
+function addJob(){
+let n=prompt("Describe the job?");
+if(!n)return;
+let p=prompt("Property?");
+if(!p)return;
+let r=document.createElement('tr');
+[n,p,"Pending"].forEach(v=>{let c=document.createElement('td');c.textContent=v;r.appendChild(c)});
+document.getElementById('jobList').appendChild(r);
+document.getElementById('jc').textContent++;
+}
+</script>
+</body>
+</html>
