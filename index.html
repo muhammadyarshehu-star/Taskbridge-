@@ -1,21 +1,22 @@
 
 <!DOCTYPE html>
 <html lang="en">
-<header><button class="primary" onclick="showPage('adminPage')">
- Admin
-</button>
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#087c72">
 <title>TaskBridge | Northstar Technologies</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f4f7f7;color:#172b37}
-header{background:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center}
+header{background:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .logo{font-size:23px;font-weight:800;color:#087c72}
 .logo small{display:block;font-size:10px;color:#71818b}
 button{cursor:pointer;font-weight:700}
 .primary{background:#087c72;color:white;border:0;border-radius:9px;padding:13px 17px}
+.secondary{background:#e5f4f0;color:#087c72;border:0;border-radius:9px;padding:11px}
+.danger{background:#fee2e2;color:#b42318;border:0;border-radius:9px;padding:11px}
 .hero{background:linear-gradient(130deg,#102b43,#087c72);color:white;padding:40px 6%;text-align:center}
 .hero h1{font-size:30px;margin:0 0 10px}
 .hero p{line-height:1.6}
@@ -37,17 +38,39 @@ input,select,textarea{width:100%;padding:13px;border:1px solid #dce5e5;border-ra
 .form input,.form select,.form textarea{margin-top:6px}
 .hidden{display:none!important}
 .notice{background:#e5f4f0;padding:14px;border-radius:9px;color:#075c50;margin:12px 0}
-.toolbar{display:flex;justify-content:space-between;align-items:center;margin:28px 0 14px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:28px 0 14px}
 footer{text-align:center;padding:25px;color:#71818b;font-size:12px;background:white;margin-top:30px}
 .back{border:0;background:transparent;color:#087c72;padding:12px 0}
-@media(max-width:560px){.categories{grid-template-columns:repeat(2,1fr)}.providers{grid-template-columns:1fr}.hero h1{font-size:25px}.search{flex-direction:column}}
+.admin-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.stat{background:#edf7f5;padding:17px;border-radius:10px}
+.stat strong{font-size:24px;display:block;color:#087c72;margin-bottom:5px}
+.admin-item{border:1px solid #e4ebeb;padding:15px;border-radius:10px;margin:12px 0;background:white}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.status{display:inline-block;padding:5px 9px;border-radius:6px;font-size:12px;font-weight:bold}
+.pending{background:#fff2cc;color:#8a6100}
+.approved{background:#dcfce7;color:#166534}
+.rejected{background:#fee2e2;color:#b42318}
+@media(max-width:560px){
+.categories{grid-template-columns:repeat(2,1fr)}
+.providers{grid-template-columns:1fr}
+.hero h1{font-size:25px}
+.search{flex-direction:column}
+.admin-stats{grid-template-columns:1fr 1fr}
+}
 </style>
 </head>
+
 <body>
 
 <header>
- <div class="logo">TaskBridge<small>BY NORTHSTAR TECHNOLOGIES</small></div>
- <button class="primary" onclick="showPage('providerPage')">Join as provider</button>
+ <div class="logo">
+  TaskBridge
+  <small>BY NORTHSTAR TECHNOLOGIES</small>
+ </div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap">
+  <button class="secondary" onclick="showPage('adminPage')">Admin Dashboard</button>
+  <button class="primary" onclick="showPage('providerPage')">Join as provider</button>
+ </div>
 </header>
 
 <section class="hero">
@@ -62,8 +85,10 @@ footer{text-align:center;padding:25px;color:#71818b;font-size:12px;background:wh
 
 <main class="container">
 
+<!-- HOME PAGE -->
 <section id="homePage">
  <h2 class="title">Explore services</h2>
+
  <div class="categories">
   <button class="category" onclick="filter('Plumbing')"><span>🔧</span><b>Plumbing</b></button>
   <button class="category" onclick="filter('Electrical')"><span>💡</span><b>Electrical</b></button>
@@ -77,30 +102,49 @@ footer{text-align:center;padding:25px;color:#71818b;font-size:12px;background:wh
 
  <div class="toolbar">
   <h2 class="title" id="listTitle">Available professionals</h2>
-  <button onclick="filter('All')" style="border:0;background:none;color:#087c72">Clear filter</button>
+  <button onclick="filter('All')" class="secondary">Clear filter</button>
  </div>
+
  <div id="providers" class="providers"></div>
 </section>
 
+<!-- BOOKING PAGE -->
 <section id="bookingPage" class="hidden">
  <button class="back" onclick="showPage('homePage')">← Back</button>
  <div class="panel">
   <h2>Request a service</h2>
   <p id="selectedProvider" class="muted"></p>
+
   <form class="form" id="bookingForm">
-   <label>Your name<input id="customerName" required></label>
-   <label>Phone number<input id="customerPhone" type="tel" required></label>
-   <label>Service address<input id="address" required placeholder="Area, street, Kaduna"></label>
-   <label>Preferred date<input id="date" type="date" required></label>
-   <label>Describe the work<textarea id="details" rows="4" required></textarea></label>
+   <label>Your name
+    <input id="customerName" required>
+   </label>
+
+   <label>Phone number
+    <input id="customerPhone" type="tel" required>
+   </label>
+
+   <label>Service address
+    <input id="address" required placeholder="Area, street, Kaduna">
+   </label>
+
+   <label>Preferred date
+    <input id="date" type="date" required>
+   </label>
+
+   <label>Describe the work
+    <textarea id="details" rows="4" required></textarea>
+   </label>
+
    <button class="primary" type="submit">Submit booking request</button>
   </form>
  </div>
 </section>
 
-
+<!-- PROVIDER REGISTRATION -->
 <section id="providerPage" class="hidden">
  <button class="back" onclick="showPage('homePage')">← Back</button>
+
  <div class="panel">
   <h2>Professional Registration</h2>
   <p class="muted">Join TaskBridge and connect with customers across Nigeria.</p>
@@ -162,20 +206,57 @@ footer{text-align:center;padding:25px;color:#71818b;font-size:12px;background:wh
     I confirm that my information is accurate.
    </label>
 
-   <button class="primary" type="submit">
-    Submit for Verification
-   </button>
+   <button class="primary" type="submit">Submit for Verification</button>
   </form>
  </div>
 </section>
 
-
+<!-- RESULT PAGE -->
 <section id="resultPage" class="hidden">
  <div class="panel">
   <h2 id="resultTitle">Request received!</h2>
   <div id="resultText" class="notice"></div>
   <button class="primary" onclick="showPage('homePage')">Explore more services</button>
  </div>
+</section>
+
+<!-- ADMIN DASHBOARD -->
+<section id="adminPage" class="hidden">
+
+ <button class="back" onclick="showPage('homePage')">← Back to website</button>
+
+ <h2>TaskBridge Admin Dashboard</h2>
+ <p class="muted">Northstar Technologies · Platform Management</p>
+
+ <div class="admin-stats">
+  <div class="stat">
+   <strong id="totalProviders">0</strong>
+   <span>Professionals</span>
+  </div>
+
+  <div class="stat">
+   <strong id="pendingCount">0</strong>
+   <span>Pending applications</span>
+  </div>
+
+  <div class="stat">
+   <strong id="bookingCount">0</strong>
+   <span>Booking requests</span>
+  </div>
+ </div>
+
+ <div class="panel">
+  <h3>Professional Applications</h3>
+  <p class="muted">Review applications before approving professionals.</p>
+  <div id="applicationList"></div>
+ </div>
+
+ <div class="panel" style="margin-top:18px">
+  <h3>Booking Management</h3>
+  <p class="muted">View customer service requests.</p>
+  <div id="bookingList"></div>
+ </div>
+
 </section>
 
 </main>
@@ -187,6 +268,7 @@ footer{text-align:center;padding:25px;color:#71818b;font-size:12px;background:wh
 </footer>
 
 <script>
+
 const demoProviders=[
  {name:"Musa Ibrahim",skill:"Plumbing",area:"Kaduna North",price:8000,rating:4.8},
  {name:"Amina Yusuf",skill:"Cleaning",area:"Ungwan Rimi",price:6000,rating:4.9},
@@ -198,22 +280,34 @@ const demoProviders=[
  {name:"Mary James",skill:"Photography",area:"Kaduna",price:20000,rating:4.9}
 ];
 
+let applications=[];
+let bookings=[];
 let currentProvider=null;
 let activeFilter="All";
 let searchText="";
 
+function safe(value){
+ return String(value??"").replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+ });
+}
+
 function money(value){
- return "₦"+value.toLocaleString("en-NG");
+ return "₦"+Number(value).toLocaleString("en-NG");
 }
 
 function showPage(page){
- ["homePage","bookingPage","providerPage","resultPage"].forEach(id=>{
+ ["homePage","bookingPage","providerPage","resultPage","adminPage"].forEach(id=>{
   document.getElementById(id).classList.toggle("hidden",id!==page);
  });
+
+ if(page==="adminPage") renderAdmin();
+
  window.scrollTo(0,0);
 }
 
 function render(){
+
  const matches=demoProviders.filter(p=>{
   const category=activeFilter==="All"||p.skill===activeFilter;
   const text=(p.name+" "+p.skill+" "+p.area).toLowerCase();
@@ -221,7 +315,7 @@ function render(){
  });
 
  document.getElementById("listTitle").textContent=
-  activeFilter==="All"?"Available professionals":activeFilter+" professionals";
+ activeFilter==="All"?"Available professionals":activeFilter+" professionals";
 
  const list=document.getElementById("providers");
 
@@ -230,13 +324,13 @@ function render(){
   return;
  }
 
- list.innerHTML=matches.map((p)=>`
+ list.innerHTML=matches.map(p=>`
   <article class="provider">
-   <h3>${p.name}</h3>
-   <div class="muted">${p.skill} · ${p.area}</div>
-   <div class="muted">★ ${p.rating} · Demo profile</div>
+   <h3>${safe(p.name)}</h3>
+   <div class="muted">${safe(p.skill)} · ${safe(p.area)}</div>
+   <div class="muted">★ ${safe(p.rating)} · ${p.demo?"Demo profile":"Approved professional"}</div>
    <div class="price">${money(p.price)} <span class="muted">starting from</span></div>
-   <button class="primary" style="width:100%" onclick="openBooking('${p.name}')">View & book</button>
+   <button class="primary" style="width:100%" onclick="openBooking('${safe(p.name)}')">View & book</button>
   </article>
  `).join("");
 }
@@ -254,39 +348,176 @@ function searchServices(){
 
 function openBooking(name){
  currentProvider=demoProviders.find(p=>p.name===name);
+ if(!currentProvider)return;
+
  document.getElementById("selectedProvider").textContent=
-  currentProvider.name+" · "+currentProvider.skill+" · Starting from "+money(currentProvider.price);
+ currentProvider.name+" · "+currentProvider.skill+" · Starting from "+money(currentProvider.price);
+
  showPage("bookingPage");
 }
 
 document.getElementById("bookingForm").addEventListener("submit",function(e){
- e.preventDefault();
- const name=document.getElementById("customerName").value.trim();
- const phone=document.getElementById("customerPhone").value.trim();
- const address=document.getElementById("address").value.trim();
 
- document.getElementById("resultTitle").textContent="Demo booking created!";
+ e.preventDefault();
+
+ if(!currentProvider)return;
+
+ const booking={
+  id:"TB-"+Date.now(),
+  customer:document.getElementById("customerName").value.trim(),
+  phone:document.getElementById("customerPhone").value.trim(),
+  address:document.getElementById("address").value.trim(),
+  date:document.getElementById("date").value,
+  details:document.getElementById("details").value.trim(),
+  professional:currentProvider.name,
+  skill:currentProvider.skill,
+  status:"Pending"
+ };
+
+ bookings.push(booking);
+
+ document.getElementById("resultTitle").textContent="Booking request received!";
  document.getElementById("resultText").textContent=
-  "Thank you, "+name+". Your request for "+currentProvider.skill+
-  " with "+currentProvider.name+" has been demonstrated. This prototype does not send real bookings.";
- showPage("resultPage");
+ "Thank you, "+booking.customer+". Your request for "+booking.skill+
+ " with "+booking.professional+" has been recorded in this demo.";
+
  this.reset();
+ showPage("resultPage");
 });
 
 document.getElementById("providerForm").addEventListener("submit",function(e){
- e.preventDefault();
- const name=document.getElementById("providerName").value.trim();
- const skill=document.getElementById("providerSkill").value;
 
- document.getElementById("resultTitle").textContent="Registration interest received!";
+ e.preventDefault();
+
+ const certificate=document.getElementById("providerCertificate").files[0];
+ const photo=document.getElementById("providerPhoto").files[0];
+
+ const application={
+  id:"APP-"+Date.now(),
+  name:document.getElementById("providerName").value.trim(),
+  phone:document.getElementById("providerPhone").value.trim(),
+  email:document.getElementById("providerEmail").value.trim(),
+  location:document.getElementById("providerLocation").value.trim(),
+  skill:document.getElementById("providerSkill").value,
+  qualification:document.getElementById("providerQualification").value.trim(),
+  years:document.getElementById("providerYears").value,
+  description:document.getElementById("providerDescription").value.trim(),
+  certificate:certificate?certificate.name:"Not provided",
+  photo:photo?photo.name:"Not provided",
+  status:"Pending"
+ };
+
+ applications.push(application);
+
+ document.getElementById("resultTitle").textContent="Application submitted!";
  document.getElementById("resultText").textContent=
-  "Thank you, "+name+". Your interest in joining as a "+skill+
-  " provider has been demonstrated. No application has been transmitted.";
- showPage("resultPage");
+ "Thank you, "+application.name+". Your professional registration is now pending admin review in this demo.";
+
  this.reset();
+ showPage("resultPage");
 });
 
+function renderAdmin(){
+
+ document.getElementById("totalProviders").textContent=demoProviders.length;
+ document.getElementById("pendingCount").textContent=
+ applications.filter(a=>a.status==="Pending").length;
+ document.getElementById("bookingCount").textContent=bookings.length;
+
+ const appList=document.getElementById("applicationList");
+
+ if(!applications.length){
+  appList.innerHTML='<p class="muted">No applications received yet.</p>';
+ }else{
+
+  appList.innerHTML=applications.map((a,i)=>`
+   <div class="admin-item">
+    <h3>${safe(a.name)}</h3>
+    <p class="muted">${safe(a.skill)} · ${safe(a.location)}</p>
+    <p><b>Phone:</b> ${safe(a.phone)}</p>
+    <p><b>Email:</b> ${safe(a.email)}</p>
+    <p><b>Qualification:</b> ${safe(a.qualification||"Not specified")}</p>
+    <p><b>Experience:</b> ${safe(a.years)} years</p>
+    <p><b>Services:</b> ${safe(a.description)}</p>
+    <p><b>Certificate filename:</b> ${safe(a.certificate)}</p>
+    <p><b>Profile photo filename:</b> ${safe(a.photo)}</p>
+    <p><b>Status:</b> <span class="status ${a.status.toLowerCase()}">${safe(a.status)}</span></p>
+
+    ${a.status==="Pending"?`
+     <div class="admin-actions">
+      <button class="primary" onclick="approveApplication(${i})">Approve</button>
+      <button class="danger" onclick="rejectApplication(${i})">Reject</button>
+     </div>
+    `:""}
+   </div>
+  `).join("");
+ }
+
+ const bookingList=document.getElementById("bookingList");
+
+ if(!bookings.length){
+  bookingList.innerHTML='<p class="muted">No bookings received yet.</p>';
+ }else{
+
+  bookingList.innerHTML=bookings.map((b,i)=>`
+   <div class="admin-item">
+    <h3>${safe(b.customer)}</h3>
+    <p><b>Professional:</b> ${safe(b.professional)}</p>
+    <p><b>Service:</b> ${safe(b.skill)}</p>
+    <p><b>Phone:</b> ${safe(b.phone)}</p>
+    <p><b>Address:</b> ${safe(b.address)}</p>
+    <p><b>Date:</b> ${safe(b.date)}</p>
+    <p><b>Details:</b> ${safe(b.details)}</p>
+    <p><b>Status:</b> ${safe(b.status)}</p>
+    ${b.status==="Pending"?`
+     <button class="primary" onclick="completeBooking(${i})">Mark completed</button>
+    `:""}
+   </div>
+  `).join("");
+ }
+}
+
+function approveApplication(index){
+
+ const a=applications[index];
+
+ if(!a||a.status!=="Pending")return;
+
+ a.status="Approved";
+
+ demoProviders.push({
+  name:a.name,
+  skill:a.skill,
+  area:a.location,
+  price:0,
+  rating:"New",
+  demo:false
+ });
+
+ renderAdmin();
+ render();
+}
+
+function rejectApplication(index){
+
+ const a=applications[index];
+
+ if(!a||a.status!=="Pending")return;
+
+ a.status="Rejected";
+ renderAdmin();
+}
+
+function completeBooking(index){
+
+ if(!bookings[index])return;
+
+ bookings[index].status="Completed";
+ renderAdmin();
+}
+
 render();
+
 </script>
 </body>
 </html>
