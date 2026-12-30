@@ -10,40 +10,42 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f4f7f7;color:#172b37}
-header{background:#087c72;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+header{background:#087c72;color:white;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .logo{font-size:24px;font-weight:bold}
 .logo span{color:#b9f2dc}
-nav{display:flex;gap:10px;flex-wrap:wrap}
-button{border:0;border-radius:8px;padding:12px 17px;cursor:pointer;font-weight:bold;font-size:14px}
+nav{display:flex;gap:5px;flex-wrap:wrap}
+button{padding:11px 15px;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
 nav button{background:transparent;color:white}
 .primary{background:#087c72;color:white}
 .secondary{background:white;color:#087c72;border:1px solid #087c72}
-.hero{padding:65px 7%;background:linear-gradient(120deg,#e0f4ef,#f4f7f7);text-align:center}
+.danger{background:#fff0f0;color:#c0392b}
+.hero{padding:65px 7%;text-align:center;background:linear-gradient(120deg,#dff4ed,#f4f7f7)}
 .hero h1{font-size:38px;margin:0 0 15px}
-.hero p{font-size:17px;color:#53636c;line-height:1.7}
-.hero button{margin:8px}
+.hero p{line-height:1.7;color:#53636c}
 .container{max-width:1100px;margin:35px auto;padding:0 18px}
-h2{margin-bottom:10px}
-.muted{color:#718087;line-height:1.6}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.card{background:white;border-radius:13px;padding:22px;box-shadow:0 3px 15px #102b3710}
-.card h3{margin-top:5px}
-.category-icon{font-size:30px}
-.section{margin-bottom:35px}
-.form-box{max-width:520px;margin:35px auto;background:white;padding:25px;border-radius:14px;box-shadow:0 4px 20px #102b3715}
+.card{background:white;padding:20px;border-radius:13px;box-shadow:0 3px 15px #102b3710}
+.card h3{margin-top:8px}
+.muted{color:#718087;line-height:1.6}
+.icon{font-size:30px}
 input,select,textarea{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #d5dfdf;border-radius:8px;font-size:15px;background:white}
 label{font-size:14px;font-weight:bold}
+.form-box{max-width:520px;margin:35px auto;background:white;padding:25px;border-radius:14px}
 .full{width:100%}
 .hidden{display:none!important}
-.notice{padding:13px;background:#e5f5ef;color:#087c72;border-radius:8px;margin:12px 0}
-footer{text-align:center;padding:30px;background:#102b37;color:#d8e5e5;margin-top:50px}
-.listing{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
-.small{font-size:13px;color:#718087}
+.notice{background:#e5f5ef;color:#087c72;padding:13px;border-radius:8px;margin:12px 0}
+.section{margin-bottom:35px}
+.profile-top{display:flex;gap:15px;align-items:center}
+.avatar{width:60px;height:60px;border-radius:50%;background:#e5f5ef;display:grid;place-items:center;font-size:27px}
+.tag{display:inline-block;padding:6px 10px;border-radius:20px;background:#e5f5ef;color:#087c72;font-size:12px;margin:3px}
+footer{background:#102b37;color:white;text-align:center;padding:30px;margin-top:50px}
+.small{font-size:12px;color:#718087}
 hr{border:0;border-top:1px solid #edf0f0;margin:20px 0}
+.searchbar{display:grid;grid-template-columns:2fr 1fr;gap:10px}
 @media(max-width:600px){
 .hero h1{font-size:29px}
-header{padding:15px}
-.logo{font-size:21px}
+header{padding:14px}
+.searchbar{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -55,6 +57,7 @@ header{padding:15px}
 <nav>
 <button onclick="showPage('home')">Home</button>
 <button onclick="showPage('services')">Services</button>
+<button onclick="showPage('find')">Find Pros</button>
 <button onclick="showPage('login')">Login</button>
 <button onclick="showPage('register')">Register</button>
 </nav>
@@ -62,130 +65,137 @@ header{padding:15px}
 
 <main>
 
-<!-- HOME -->
 <section id="home">
 <div class="hero">
-<h1>Find trusted professionals.<br>Get things done.</h1>
-<p>TaskBridge connects customers with skilled professionals and service providers across Kaduna and beyond.</p>
+<h1>Find Trusted Professionals.<br>Get Things Done.</h1>
+<p>Connect with skilled service providers around Kaduna and beyond.</p>
 <button class="primary" onclick="showPage('register')">Get Started</button>
-<button class="secondary" onclick="showPage('services')">Explore Services</button>
+<button class="secondary" onclick="showPage('find')">Find a Professional</button>
 </div>
 
 <div class="container">
 <div class="section">
-<h2>How TaskBridge Works</h2>
+<h2>Welcome to TaskBridge</h2>
+<p class="muted">One platform. Thousands of possibilities. Find the right professional for your next task.</p>
 <div class="grid">
 <div class="card">
-<div class="category-icon">👤</div>
+<div class="icon">👤</div>
 <h3>For Customers</h3>
-<p class="muted">Find professionals, explore services and request the help you need.</p>
+<p class="muted">Find professionals and book the services you need.</p>
 <button class="primary" onclick="chooseRole('customer')">Join as Customer</button>
 </div>
 <div class="card">
-<div class="category-icon">🛠️</div>
+<div class="icon">🛠️</div>
 <h3>For Professionals</h3>
-<p class="muted">Showcase your skills, receive service requests and grow your business.</p>
+<p class="muted">Showcase your skills and receive customer bookings.</p>
 <button class="primary" onclick="chooseRole('professional')">Join as Professional</button>
 </div>
 </div>
 </div>
 
-<div class="section">
-<h2>Popular Service Categories</h2>
+<h2>Popular Services</h2>
 <div class="grid" id="homeCategories"></div>
-</div>
 </div>
 </section>
 
-<!-- SERVICES -->
 <section id="services" class="hidden">
 <div class="container">
 <h2>Explore Services</h2>
-<p class="muted">Discover different services available on TaskBridge.</p>
+<p class="muted">Choose a category to find available professionals.</p>
 <div class="grid" id="allCategories"></div>
 </div>
 </section>
 
-<!-- REGISTER -->
+<section id="find" class="hidden">
+<div class="container">
+<h2>Find a Professional</h2>
+<p class="muted">Discover skilled professionals ready to help.</p>
+<div class="searchbar">
+<input id="searchInput" placeholder="Search name, skill or service..." oninput="renderProfessionals()">
+<select id="filterCategory" onchange="renderProfessionals()">
+<option value="">All Categories</option>
+</select>
+</div>
+<div id="professionalResults" class="grid"></div>
+</div>
+</section>
+
+<section id="profile" class="hidden">
+<div class="container">
+<button class="secondary" onclick="showPage('find')">← Back to Professionals</button>
+<div id="profileContent"></div>
+</div>
+</section>
+
 <section id="register" class="hidden">
 <div class="form-box">
 <h2>Create Your Account</h2>
 <p class="muted">Join the TaskBridge community.</p>
-
 <form id="registerForm">
 <label>Account Type</label>
 <select id="role" required>
-<option value="">Select account type</option>
+<option value="">Choose account type</option>
 <option value="customer">Customer</option>
 <option value="professional">Professional</option>
 </select>
 
 <label>Full Name</label>
-<input id="name" placeholder="Enter your full name" required>
+<input id="name" required placeholder="Your full name">
 
 <label>Phone Number</label>
-<input id="phone" type="tel" placeholder="08012345678" required>
+<input id="phone" type="tel" required placeholder="08012345678">
 
 <label>Email Address</label>
-<input id="email" type="email" placeholder="you@example.com" required>
+<input id="email" type="email" required placeholder="you@example.com">
 
 <label>Password</label>
-<input id="password" type="password" minlength="6" placeholder="At least 6 characters" required>
+<input id="password" type="password" minlength="6" required placeholder="At least 6 characters">
 
 <div id="professionalFields" class="hidden">
 <hr>
 <h3>Professional Information</h3>
-
 <label>Service Category</label>
-<select id="category">
-<option value="">Choose your service</option>
-</select>
+<select id="category"></select>
 
 <label>Years of Experience</label>
 <select id="experience">
-<option value="Beginner">Beginner</option>
-<option value="1-2 years">1–2 years</option>
-<option value="3-5 years">3–5 years</option>
-<option value="5+ years">5+ years</option>
+<option>Beginner</option>
+<option>1-2 years</option>
+<option>3-5 years</option>
+<option>5+ years</option>
 </select>
 
-<label>About Your Services</label>
-<textarea id="description" rows="3" placeholder="Describe your skills and services"></textarea>
-
 <label>Location</label>
-<input id="location" placeholder="Your town or area">
+<input id="location" placeholder="e.g. Kaduna, Barnawa">
+
+<label>Describe Your Skills</label>
+<textarea id="description" rows="4" placeholder="Tell customers about your services"></textarea>
 </div>
 
-<button class="primary full" type="submit">Create Account</button>
+<button class="primary full">Create Account</button>
 </form>
-
-<p class="muted">Already registered? <a href="#" onclick="showPage('login')">Login</a></p>
 <div id="registerMessage"></div>
+<p class="muted">Already registered? <a href="#" onclick="showPage('login')">Login</a></p>
 </div>
 </section>
 
-<!-- LOGIN -->
 <section id="login" class="hidden">
 <div class="form-box">
 <h2>Welcome Back</h2>
-<p class="muted">Login to your TaskBridge account.</p>
 <form id="loginForm">
-<label>Email Address</label>
-<input id="loginEmail" type="email" required placeholder="Enter your email">
-
+<label>Email</label>
+<input id="loginEmail" type="email" required>
 <label>Password</label>
-<input id="loginPassword" type="password" required placeholder="Enter your password">
-
+<input id="loginPassword" type="password" required>
 <button class="primary full">Login</button>
 </form>
 <div id="loginMessage"></div>
 </div>
 </section>
 
-<!-- DASHBOARD -->
 <section id="dashboard" class="hidden">
 <div class="container">
-<div class="listing">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
 <div>
 <h2 id="welcome"></h2>
 <p class="muted" id="accountType"></p>
@@ -194,21 +204,26 @@ header{padding:15px}
 </div>
 
 <div id="customerDashboard" class="hidden">
-<div class="notice">Welcome! Find a service professional for your next task.</div>
-<h3>Browse Services</h3>
-<div class="grid" id="customerCategories"></div>
-<h3>My Service Requests</h3>
-<div id="customerRequests"></div>
+<div class="notice">Welcome! Find and book your next professional.</div>
+<button class="primary" onclick="showPage('find')">Find Professionals</button>
+<h3>My Bookings</h3>
+<div id="customerBookings" class="grid"></div>
 </div>
 
 <div id="professionalDashboard" class="hidden">
-<div class="notice">Welcome! Your professional profile is ready.</div>
+<div class="notice">Welcome! Manage your professional profile and bookings.</div>
 <div class="card">
-<h3>Your Professional Profile</h3>
-<p id="professionalInfo" class="muted"></p>
+<div class="profile-top">
+<div class="avatar">🛠️</div>
+<div>
+<h3 id="proName"></h3>
+<p class="muted" id="proCategory"></p>
 </div>
-<h3>Incoming Service Requests</h3>
-<div id="professionalRequests"></div>
+</div>
+<p id="proDetails" class="muted"></p>
+</div>
+<h3>Booking Requests</h3>
+<div id="professionalBookings" class="grid"></div>
 </div>
 </div>
 </section>
@@ -217,62 +232,68 @@ header{padding:15px}
 
 <footer>
 <strong>TaskBridge</strong>
-<p>Connecting people. Empowering professionals.</p>
+<p>Connecting People. Empowering Professionals.</p>
 <p>Powered by Northstar Technologies</p>
 <p class="small">© 2026 TaskBridge. All rights reserved.</p>
 </footer>
 
 <script>
-const categories = [
-["🔧","Plumbing"],
-["⚡","Electrical Services"],
-["🧹","Cleaning"],
-["🎨","Painting"],
-["🪚","Carpentry"],
-["❄️","Air Conditioning & Refrigeration"],
-["💻","Computer & IT Services"],
-["📱","Phone Repairs"],
-["🚗","Automobile Repairs"],
-["🚚","Moving & Logistics"],
-["🏗️","Building & Construction"],
-["🌿","Gardening & Landscaping"],
-["💇","Hair & Beauty"],
-["📸","Photography & Videography"],
-["🍲","Catering & Cooking"],
-["👕","Laundry & Dry Cleaning"],
-["📚","Tutoring & Education"],
-["🐕","Pet Services"],
-["🔒","Security Services"],
-["🛋️","Interior Decoration"],
-["🧵","Fashion & Tailoring"],
-["📦","Delivery Services"],
-["🖥️","Graphic Design"],
-["📋","Business & Professional Services"]
+const categories=[
+["🔧","Plumbing"],["⚡","Electrical Services"],
+["🧹","Cleaning"],["🎨","Painting"],
+["🪚","Carpentry"],["❄️","Air Conditioning & Refrigeration"],
+["💻","Computer & IT Services"],["📱","Phone Repairs"],
+["🚗","Automobile Repairs"],["🚚","Moving & Logistics"],
+["🏗️","Building & Construction"],["🌿","Gardening & Landscaping"],
+["💇","Hair & Beauty"],["📸","Photography & Videography"],
+["🍲","Catering & Cooking"],["👕","Laundry & Dry Cleaning"],
+["📚","Tutoring & Education"],["🐕","Pet Services"],
+["🔒","Security Services"],["🛋️","Interior Decoration"],
+["🧵","Fashion & Tailoring"],["📦","Delivery Services"],
+["🖥️","Graphic Design"],["📋","Business & Professional Services"]
 ];
 
-let currentUser = null;
+let currentUser=null;
+let selectedPro=null;
 
-function showPage(page){
-document.querySelectorAll("main > section").forEach(s=>s.classList.add("hidden"));
-document.getElementById(page).classList.remove("hidden");
+function users(){
+return JSON.parse(localStorage.getItem("taskbridge_users")||"[]");
+}
+function saveUsers(data){
+localStorage.setItem("taskbridge_users",JSON.stringify(data));
+}
+function bookings(){
+return JSON.parse(localStorage.getItem("taskbridge_bookings")||"[]");
+}
+function saveBookings(data){
+localStorage.setItem("taskbridge_bookings",JSON.stringify(data));
+}
+
+function showPage(id){
+document.querySelectorAll("main>section").forEach(s=>s.classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
 window.scrollTo(0,0);
-if(page==="dashboard") loadDashboard();
+if(id==="find")renderProfessionals();
+if(id==="dashboard")loadDashboard();
 }
 
 function renderCategories(target){
 document.getElementById(target).innerHTML=categories.map(c=>`
 <div class="card">
-<div class="category-icon">${c[0]}</div>
+<div class="icon">${c[0]}</div>
 <h3>${c[1]}</h3>
-<p class="muted">Explore ${c[1].toLowerCase()} services.</p>
-<button class="secondary" onclick="requestService('${c[1]}')">Find Service</button>
+<button class="secondary" onclick="openCategory('${c[1]}')">Explore</button>
 </div>`).join("");
 }
 
-function fillCategorySelect(){
-document.getElementById("category").innerHTML =
-'<option value="">Choose your service</option>'+
-categories.map(c=>`<option value="${c[1]}">${c[1]}</option>`).join("");
+function setupSelects(){
+document.getElementById("category").innerHTML=
+'<option value="">Choose category</option>'+
+categories.map(c=>`<option>${c[1]}</option>`).join("");
+
+document.getElementById("filterCategory").innerHTML=
+'<option value="">All Categories</option>'+
+categories.map(c=>`<option>${c[1]}</option>`).join("");
 }
 
 function chooseRole(role){
@@ -282,38 +303,29 @@ updateRole();
 }
 
 function updateRole(){
-const role=document.getElementById("role").value;
-document.getElementById("professionalFields").classList.toggle("hidden",role!=="professional");
+let professional=document.getElementById("role").value==="professional";
+document.getElementById("professionalFields").classList.toggle("hidden",!professional);
 }
-
 document.getElementById("role").addEventListener("change",updateRole);
-
-function getUsers(){
-return JSON.parse(localStorage.getItem("taskbridge_users")||"[]");
-}
-
-function saveUsers(users){
-localStorage.setItem("taskbridge_users",JSON.stringify(users));
-}
 
 document.getElementById("registerForm").addEventListener("submit",function(e){
 e.preventDefault();
 
-const role=document.getElementById("role").value;
-const users=getUsers();
-const email=document.getElementById("email").value.trim().toLowerCase();
+let role=document.getElementById("role").value;
+let email=document.getElementById("email").value.trim().toLowerCase();
+let all=users();
 
-if(users.some(u=>u.email===email)){
-document.getElementById("registerMessage").innerHTML='<div class="notice">This email is already registered. Please login.</div>';
+if(all.some(u=>u.email===email)){
+document.getElementById("registerMessage").innerHTML='<div class="notice">Email already registered. Please login.</div>';
 return;
 }
 
 if(role==="professional"&&!document.getElementById("category").value){
-alert("Please select your service category.");
+alert("Select a service category.");
 return;
 }
 
-const user={
+let user={
 id:Date.now(),
 role,
 name:document.getElementById("name").value.trim(),
@@ -322,15 +334,14 @@ email,
 password:document.getElementById("password").value,
 category:document.getElementById("category").value,
 experience:document.getElementById("experience").value,
-description:document.getElementById("description").value,
-location:document.getElementById("location").value,
+location:document.getElementById("location").value.trim(),
+description:document.getElementById("description").value.trim()
 };
 
-users.push(user);
-saveUsers(users);
+all.push(user);
+saveUsers(all);
 currentUser=user;
 localStorage.setItem("taskbridge_session",email);
-
 this.reset();
 updateRole();
 showPage("dashboard");
@@ -338,13 +349,12 @@ showPage("dashboard");
 
 document.getElementById("loginForm").addEventListener("submit",function(e){
 e.preventDefault();
-
-const email=document.getElementById("loginEmail").value.trim().toLowerCase();
-const password=document.getElementById("loginPassword").value;
-const user=getUsers().find(u=>u.email===email&&u.password===password);
+let email=document.getElementById("loginEmail").value.trim().toLowerCase();
+let password=document.getElementById("loginPassword").value;
+let user=users().find(u=>u.email===email&&u.password===password);
 
 if(!user){
-document.getElementById("loginMessage").innerHTML='<div class="notice">Incorrect email or password.</div>';
+document.getElementById("loginMessage").innerHTML='<div class="notice">Incorrect login details.</div>';
 return;
 }
 
@@ -353,87 +363,172 @@ localStorage.setItem("taskbridge_session",email);
 showPage("dashboard");
 });
 
+function renderProfessionals(){
+let search=document.getElementById("searchInput").value.toLowerCase();
+let category=document.getElementById("filterCategory").value;
+
+let pros=users().filter(u=>
+u.role==="professional"&&
+(!category||u.category===category)&&
+(`${u.name} ${u.category} ${u.location} ${u.description}`.toLowerCase().includes(search))
+);
+
+let target=document.getElementById("professionalResults");
+
+target.innerHTML=pros.length?pros.map(p=>`
+<div class="card">
+<div class="profile-top">
+<div class="avatar">👤</div>
+<div>
+<h3>${escapeHTML(p.name)}</h3>
+<span class="tag">${escapeHTML(p.category||"Professional")}</span>
+</div>
+</div>
+<p class="muted">📍 ${escapeHTML(p.location||"Location not specified")}</p>
+<p class="muted">${escapeHTML(p.experience||"Experience not specified")}</p>
+<button class="primary" onclick="viewProfile(${p.id})">View Profile</button>
+</div>`).join(""):"<p class='muted'>No professionals found. Try another search.</p>";
+}
+
+function escapeHTML(value){
+return String(value||"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+function openCategory(category){
+showPage("find");
+document.getElementById("filterCategory").value=category;
+renderProfessionals();
+}
+
+function viewProfile(id){
+selectedPro=users().find(u=>u.id===id);
+if(!selectedPro)return;
+
+document.getElementById("profileContent").innerHTML=`
+<div class="card" style="margin-top:20px">
+<div class="profile-top">
+<div class="avatar">👤</div>
+<div>
+<h2>${escapeHTML(selectedPro.name)}</h2>
+<span class="tag">${escapeHTML(selectedPro.category)}</span>
+</div>
+</div>
+<hr>
+<p><strong>Location:</strong> ${escapeHTML(selectedPro.location||"Not specified")}</p>
+<p><strong>Experience:</strong> ${escapeHTML(selectedPro.experience||"Not specified")}</p>
+<h3>About this Professional</h3>
+<p class="muted">${escapeHTML(selectedPro.description||"No description provided.")}</p>
+<button class="primary full" onclick="bookProfessional(${selectedPro.id})">Request Booking</button>
+</div>`;
+showPage("profile");
+}
+
+function bookProfessional(id){
+if(!currentUser){
+alert("Please login with a customer account to book a professional.");
+showPage("login");
+return;
+}
+if(currentUser.role!=="customer"){
+alert("Only customer accounts can book professionals.");
+return;
+}
+
+let pro=users().find(u=>u.id===id);
+if(!pro)return;
+
+let description=prompt("Describe the service you need:");
+if(description===null)return;
+if(!description.trim()){
+alert("Please describe the service.");
+return;
+}
+
+let data=bookings();
+data.push({
+id:Date.now(),
+customer:currentUser.email,
+customerName:currentUser.name,
+professional:pro.email,
+professionalName:pro.name,
+category:pro.category,
+description:description.trim(),
+status:"Pending",
+date:new Date().toLocaleDateString()
+});
+saveBookings(data);
+alert("Booking request sent successfully!");
+showPage("dashboard");
+}
+
 function loadDashboard(){
 if(!currentUser){
-const email=localStorage.getItem("taskbridge_session");
-currentUser=getUsers().find(u=>u.email===email);
+let email=localStorage.getItem("taskbridge_session");
+currentUser=users().find(u=>u.email===email);
 }
-if(!currentUser){showPage("login");return;}
+if(!currentUser){
+showPage("login");
+return;
+}
 
 document.getElementById("welcome").textContent="Hello, "+currentUser.name+"!";
 document.getElementById("accountType").textContent="Account: "+currentUser.role;
 
-const customer=currentUser.role==="customer";
+let customer=currentUser.role==="customer";
 document.getElementById("customerDashboard").classList.toggle("hidden",!customer);
 document.getElementById("professionalDashboard").classList.toggle("hidden",customer);
 
 if(customer){
-renderCategories("customerCategories");
-renderCustomerRequests();
+renderCustomerBookings();
 }else{
-document.getElementById("professionalInfo").textContent=
-currentUser.category+" | "+currentUser.experience+" | "+(currentUser.location||"Location not provided");
-renderProfessionalRequests();
+document.getElementById("proName").textContent=currentUser.name;
+document.getElementById("proCategory").textContent=currentUser.category;
+document.getElementById("proDetails").textContent=
+(currentUser.experience||"Experience not specified")+" | "+
+(currentUser.location||"Location not specified")+" | "+
+(currentUser.description||"No description");
+renderProfessionalBookings();
 }
 }
 
-function requestService(category){
-if(!currentUser){
-chooseRole("customer");
-alert("Please create a customer account or login to request a service.");
-return;
-}
-if(currentUser.role!=="customer"){
-alert("Only customer accounts can request services.");
-return;
-}
-
-const requests=JSON.parse(localStorage.getItem("taskbridge_requests")||"[]");
-requests.push({
-id:Date.now(),
-customer:currentUser.email,
-customerName:currentUser.name,
-category,
-status:"Pending"
-});
-localStorage.setItem("taskbridge_requests",JSON.stringify(requests));
-alert("Your "+category+" service request has been created!");
-if(!document.getElementById("dashboard").classList.contains("hidden"))loadDashboard();
-else showPage("dashboard");
-}
-
-function renderCustomerRequests(){
-const requests=JSON.parse(localStorage.getItem("taskbridge_requests")||"[]")
-.filter(r=>r.customer===currentUser.email);
-
-document.getElementById("customerRequests").innerHTML=requests.length?
-requests.map(r=>`<div class="card"><h3>${r.category}</h3><p class="muted">Status: ${r.status}</p></div>`).join("")
-:"<p class='muted'>You haven't requested any services yet.</p>";
-}
-
-function renderProfessionalRequests(){
-const requests=JSON.parse(localStorage.getItem("taskbridge_requests")||"[]")
-.filter(r=>r.category===currentUser.category);
-
-document.getElementById("professionalRequests").innerHTML=requests.length?
-requests.map(r=>`
+function renderCustomerBookings(){
+let list=bookings().filter(b=>b.customer===currentUser.email);
+document.getElementById("customerBookings").innerHTML=list.length?
+list.map(b=>`
 <div class="card">
-<h3>${r.category}</h3>
-<p>Customer: ${r.customerName}</p>
-<p class="muted">Status: ${r.status}</p>
-<button class="primary" onclick="acceptRequest(${r.id})">Accept Request</button>
-</div>`).join("")
-:"<p class='muted'>No requests available in your category yet.</p>";
+<h3>${escapeHTML(b.category)}</h3>
+<p>Professional: ${escapeHTML(b.professionalName)}</p>
+<p class="muted">${escapeHTML(b.description)}</p>
+<p><strong>Status:</strong> ${escapeHTML(b.status)}</p>
+<p class="small">${escapeHTML(b.date)}</p>
+</div>`).join(""):"<p class='muted'>No bookings yet. Find a professional to get started.</p>";
 }
 
-function acceptRequest(id){
-const requests=JSON.parse(localStorage.getItem("taskbridge_requests")||"[]");
-const request=requests.find(r=>r.id===id);
-if(!request)return;
-request.status="Accepted by professional";
-localStorage.setItem("taskbridge_requests",JSON.stringify(requests));
-renderProfessionalRequests();
-alert("Request accepted!");
+function renderProfessionalBookings(){
+let list=bookings().filter(b=>b.professional===currentUser.email);
+document.getElementById("professionalBookings").innerHTML=list.length?
+list.map(b=>`
+<div class="card">
+<h3>${escapeHTML(b.category)}</h3>
+<p>Customer: ${escapeHTML(b.customerName)}</p>
+<p class="muted">${escapeHTML(b.description)}</p>
+<p>Status: <strong>${escapeHTML(b.status)}</strong></p>
+${b.status==="Pending"?`
+<button class="primary" onclick="updateBooking(${b.id},'Accepted')">Accept</button>
+<button class="danger" onclick="updateBooking(${b.id},'Rejected')">Reject</button>`:""}
+</div>`).join(""):"<p class='muted'>No booking requests yet.</p>";
+}
+
+function updateBooking(id,status){
+let data=bookings();
+let booking=data.find(b=>b.id===id&&b.professional===currentUser.email);
+if(!booking)return;
+booking.status=status;
+saveBookings(data);
+renderProfessionalBookings();
+alert("Booking "+status.toLowerCase()+".");
 }
 
 function logout(){
@@ -444,11 +539,11 @@ showPage("home");
 
 renderCategories("homeCategories");
 renderCategories("allCategories");
-fillCategorySelect();
+setupSelects();
 
-const savedEmail=localStorage.getItem("taskbridge_session");
-if(savedEmail){
-currentUser=getUsers().find(u=>u.email===savedEmail)||null;
+let saved=localStorage.getItem("taskbridge_session");
+if(saved){
+currentUser=users().find(u=>u.email===saved)||null;
 if(currentUser)showPage("dashboard");
 }
 </script>
