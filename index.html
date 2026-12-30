@@ -96,27 +96,77 @@ footer{text-align:center;padding:25px;color:#71818b;font-size:12px;background:wh
  </div>
 </section>
 
+
 <section id="providerPage" class="hidden">
  <button class="back" onclick="showPage('homePage')">← Back</button>
  <div class="panel">
-  <h2>Become a service provider</h2>
-  <p class="muted">Connect with customers looking for your skills.</p>
+  <h2>Professional Registration</h2>
+  <p class="muted">Join TaskBridge and connect with customers across Nigeria.</p>
+
   <form class="form" id="providerForm">
-   <label>Full name<input id="providerName" required></label>
-   <label>Phone number<input id="providerPhone" type="tel" required></label>
-   <label>Service category
-    <select id="providerSkill">
-     <option>Plumbing</option><option>Electrical</option>
-     <option>Cleaning</option><option>Technology</option>
-     <option>Carpentry</option><option>Painting</option>
-     <option>Moving</option><option>Photography</option>
+
+   <label>Full name
+    <input id="providerName" required>
+   </label>
+
+   <label>Phone number
+    <input id="providerPhone" type="tel" required>
+   </label>
+
+   <label>Email address
+    <input id="providerEmail" type="email" required>
+   </label>
+
+   <label>Residential address / Location
+    <input id="providerLocation" required placeholder="Area, city, state">
+   </label>
+
+   <label>Professional category
+    <select id="providerSkill" required>
+     <option>Plumbing</option>
+     <option>Electrical</option>
+     <option>Cleaning</option>
+     <option>Technology</option>
+     <option>Carpentry</option>
+     <option>Painting</option>
+     <option>Moving</option>
+     <option>Photography</option>
+     <option>Other professional services</option>
     </select>
    </label>
-   <label>Experience<textarea id="experience" rows="3" required></textarea></label>
-   <button class="primary" type="submit">Register interest</button>
+
+   <label>Professional qualifications
+    <input id="providerQualification" placeholder="Degree, diploma, trade qualification">
+   </label>
+
+   <label>Years of experience
+    <input id="providerYears" type="number" min="0" max="60" required>
+   </label>
+
+   <label>Describe your services
+    <textarea id="providerDescription" rows="4" required></textarea>
+   </label>
+
+   <label>Upload professional certificate (PDF or image)
+    <input id="providerCertificate" type="file" accept=".pdf,image/*">
+   </label>
+
+   <label>Upload profile photo
+    <input id="providerPhoto" type="file" accept="image/*">
+   </label>
+
+   <label>
+    <input type="checkbox" id="providerConsent" required style="width:auto">
+    I confirm that my information is accurate.
+   </label>
+
+   <button class="primary" type="submit">
+    Submit for Verification
+   </button>
   </form>
  </div>
 </section>
+
 
 <section id="resultPage" class="hidden">
  <div class="panel">
